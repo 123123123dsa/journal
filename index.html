@@ -1,428 +1,295 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EDGE Journal — Trading Workspace</title>
-<meta name="claude:search" content="Личный торговый журнал: сделки со скриншотами, статистика, контроль дисциплины, счета и торговый план.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101214">
+<title>EDGE · Trading Journal</title>
 <style>
-:root{--bg:#0b0d12;--card:#141821;--fg:#eef1f7;--mut:#8a93a6;--line:#232938;--acc:#7c6cff;--up:#2ee6a6;--dn:#ff5d73;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(600px 320px at 50% -80px,#241f4d,transparent),var(--bg);min-height:100vh;color:var(--fg);font:15px -apple-system,system-ui,sans-serif}
-main{max-width:720px;margin:auto;padding:14px 14px calc(84px + env(safe-area-inset-bottom,0px))}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(6,1fr);background:#10131bee;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
-nav button{border:0;background:none;color:var(--mut);padding:10px 0;font-size:10px;overflow:hidden}nav button.on{background:#7c6cff26;color:#b9afff}
-button,input,select,textarea{font:inherit;font-size:16px;color:var(--fg);background:#1a1f2b;border:1px solid var(--line);border-radius:12px;padding:11px;max-width:100%}nav button{font-size:9.5px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0}
-.go{background:linear-gradient(135deg,#7c6cff,#4f8cff);border:0;font-weight:600}
-.c{background:linear-gradient(180deg,#171c27,#121620);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
-label{display:block;font-size:13px;color:var(--mut);margin-bottom:10px}label>input,label>select,label>textarea{display:block;width:100%;margin-top:4px;color:var(--fg)}
-.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g .c{margin:0}
-b.v{display:block;font-size:23px;margin-top:4px}.up{color:var(--up)}.dn{color:var(--dn)}.m{color:var(--mut);font-size:12px}
-.hero b{display:block;font-size:42px;letter-spacing:-1px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;flex:none}.ring i{width:66px;height:66px;border-radius:50%;background:#151a24;display:grid;place-items:center;font-style:normal;font-weight:700}
-.t{border-left:4px solid var(--up)}.t.neg{border-left-color:var(--dn)}
-img{max-width:100%;border-radius:12px;margin-top:8px}.chk{display:flex;align-items:center;gap:10px;color:var(--fg);font-size:15px}label.chk>input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--acc)}
-.sym{font-size:17px}.pl{font-size:24px}.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;background:#222938;color:var(--mut)}.tag.up{background:#2ee6a622;color:var(--up)}.tag.dn{background:#ff5d7322;color:var(--dn)}
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.warn{background:#ff5d7318;color:var(--dn);border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:8px}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}[data-new="trade"]{width:100%;padding:14px}
-.g{margin-bottom:10px;align-items:stretch}.g>.c:last-child:nth-child(odd){grid-column:1/-1}
-p:has(>[data-new]){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}p:has(>[data-new]:only-child){grid-template-columns:1fr}button[data-new]{width:100%;padding:14px}
-form>button{display:block;width:100%;margin-top:8px}
-input[type=date],input[type=datetime-local]{-webkit-appearance:none;appearance:none;min-width:0;min-height:46px;text-align:left}input[type=file]{font-size:13px}
-label.chk{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}.c>b:first-child+.chk{margin-top:8px}[data-m]{padding:6px 16px}
-
-/* ===== EDGE JOURNAL / responsive redesign ===== */
 :root{
-  --bg:#090b0f;--surface:#10141b;--surface-2:#151a22;--surface-3:#1b222c;
-  --fg:#edf0f4;--mut:#87919f;--line:#252d38;--acc:#a7b0bd;
-  --up:#8fbea7;--dn:#d58d91;--focus:#dce3eb;
-  --radius:16px;--shadow:0 12px 34px rgba(0,0,0,.18);
-  color-scheme:dark
+  color-scheme:dark;--bg:#101214;--panel:#171a1e;--panel2:#1c2025;--panel3:#22272d;
+  --text:#e7e9ec;--muted:#9299a2;--faint:#68717b;--line:#2b3037;--line2:#363d46;
+  --accent:#c5cbd2;--green:#94b6a2;--red:#cf9296;--yellow:#c9b991;
+  --radius:13px;--shadow:0 12px 32px #00000020
 }
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
-body{
-  margin:0;min-height:100vh;color:var(--fg);
-  background:
-    radial-gradient(900px 420px at 72% -180px,rgba(118,132,151,.10),transparent 70%),
-    linear-gradient(180deg,#0b0e13 0%,#090b0f 55%,#090b0f 100%);
-  font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  letter-spacing:.005em
-}
-main{
-  width:auto;max-width:1480px;margin:0 auto;padding:34px 42px 60px;
-  min-height:100vh
-}
-main:before{
-  content:"EDGE JOURNAL   /   TRADING WORKSPACE";
-  display:block;margin:0 0 30px;color:#727e8d;font-size:10px;
-  font-weight:700;letter-spacing:.19em
-}
-#view{width:100%;max-width:1280px;margin:0 auto}
-#nav{
-  position:fixed;inset:0 auto 0 0;width:238px;z-index:20;
-  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
-  gap:5px;padding:28px 16px;background:rgba(13,16,22,.96);
-  border-right:1px solid var(--line);backdrop-filter:blur(18px)
-}
-#nav:before{
-  content:"EDGE  /  JOURNAL";display:block;padding:7px 12px 30px;
-  color:#e4e8ee;font-size:13px;font-weight:800;letter-spacing:.17em
-}
-#nav button{
-  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
-  gap:13px;width:100%;min-height:46px;padding:0 13px;border:1px solid transparent;
-  border-radius:11px;background:transparent;color:#8993a1;font-size:13px;
-  font-weight:550;letter-spacing:0;text-align:left;transition:background .18s,border-color .18s,color .18s
-}
-#nav button svg{width:18px;height:18px;flex:none;opacity:.82}
-#nav button:hover{background:#ffffff08;color:#e3e8ef}
-#nav button.on{background:#ffffff0b;border-color:#303945;color:#f1f3f6}
-#nav button.on svg{opacity:1}
-button,input,select,textarea{
-  max-width:100%;font:inherit;font-size:14px;color:var(--fg);
-  background:#121720;border:1px solid #2a3340;border-radius:10px;padding:11px 13px;
-  outline:none;transition:border-color .16s,background .16s,box-shadow .16s
-}
-input,select,textarea{width:100%;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.005em}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-button:hover{border-color:#536071;background:#1a202a}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:none;border-color:#9aa7b7;box-shadow:0 0 0 3px #aab8ca1c
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #aeb8c3;outline-offset:2px}
+.app-shell{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:246px;padding:27px 15px 20px;background:#14171a;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20;overflow:auto}
+.brand{padding:5px 13px 27px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand-mark{font-size:13px;font-weight:800;letter-spacing:.2em;color:#edf0f2}
+.brand-sub{margin-top:5px;color:var(--faint);font-size:9px;letter-spacing:.16em}
+.nav-group{margin-bottom:19px}
+.nav-label{padding:0 12px 7px;color:#717a84;font-size:9px;font-weight:750;letter-spacing:.17em}
+.nav-link{width:100%;display:flex;align-items:center;gap:12px;padding:9px 12px;min-height:40px;border:1px solid transparent;border-radius:8px;background:transparent;color:#9da5ae;text-align:left;font-size:12px;transition:.16s ease}
+.nav-link:hover{background:#ffffff08;color:var(--text)}
+.nav-link.active{background:#ffffff0b;border-color:#323840;color:#f0f2f4}
+.nav-icon{display:inline-grid;place-items:center;width:18px;color:#aab1b9;font-size:14px}
+.sidebar-foot{margin-top:auto;padding:16px 12px 0;border-top:1px solid var(--line);color:var(--faint);font-size:10px;letter-spacing:.06em}
+.main{margin-left:246px;padding:30px clamp(24px,4vw,62px) 68px;min-width:0}
+.main-inner{max-width:1280px;margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;color:var(--faint);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.sync-state{display:flex;align-items:center;gap:7px;letter-spacing:.06em;text-transform:none;font-size:10px}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:#7d9a88;box-shadow:0 0 0 3px #7d9a881c}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:0 0 18px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--faint);font-size:9px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+h1{margin:7px 0 4px;font-size:clamp(25px,3vw,34px);line-height:1.16;font-weight:620;letter-spacing:-.045em}
+.page-sub{margin:0;color:var(--muted);font-size:12px;max-width:760px}
+.page-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel{padding:18px 19px;margin:0 0 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow);min-width:0}
+.panel.soft{background:#15181c}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.panel-title{font-size:13px;font-weight:680;letter-spacing:.005em}
+.panel-note{margin-top:3px;color:var(--muted);font-size:11px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 10px}
+.section-head:first-child{margin-top:0}
+.section-head strong{font-size:12px;font-weight:700;letter-spacing:.02em}
+.section-head span{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 12px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric{padding:15px 16px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.metric-label{color:var(--muted);font-size:10px;letter-spacing:.04em}
+.metric-value{display:block;margin-top:7px;font-size:clamp(21px,2vw,28px);font-weight:640;letter-spacing:-.05em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.metric-foot{margin-top:5px;color:var(--faint);font-size:10px}
+.positive{color:var(--green)!important}.negative{color:var(--red)!important}.neutral{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border:1px solid var(--line2);border-radius:8px;background:#1a1e23;color:#cdd2d8;font-size:11px;font-weight:620;white-space:nowrap;transition:.15s ease}
+.btn:hover{background:#242a30;border-color:#505965;color:#fff}
+.btn.primary{background:#d9dee3;border-color:#d9dee3;color:#171a1e;font-weight:730}
+.btn.primary:hover{background:#f0f2f4;border-color:#f0f2f4}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:#ffffff08;border-color:var(--line);color:var(--text)}
+.btn.danger{color:#d7a0a3;border-color:#593a3e;background:#261a1c}
+.btn.danger:hover{background:#392225;border-color:#7e4c51}
+.btn.small{min-height:28px;padding:5px 8px;font-size:10px}
+.toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.toolbar-left{display:flex;align-items:flex-end;gap:9px;flex:1;flex-wrap:wrap}
+.field{display:block;min-width:0;margin:0 0 13px;color:#aeb5bd;font-size:11px;font-weight:600;letter-spacing:.01em}
+.field input,.field select,.field textarea{display:block;width:100%;margin-top:6px;min-height:40px;padding:9px 11px;border:1px solid #343b44;border-radius:8px;background:#111519;color:var(--text);font-size:13px;font-weight:450;outline:none}
+.field textarea{min-height:94px;resize:vertical;line-height:1.5}
+.field input::placeholder,.field textarea::placeholder{color:#68717a}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#7f8a96;box-shadow:0 0 0 3px #aab8c61a}
+.field input[type=file]{padding:7px;font-size:11px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
+.form-grid .full{grid-column:1/-1}
+.check-field{display:flex;align-items:center;gap:9px;padding:9px 0;margin:0 0 12px;color:#c2c8ce;font-size:12px}
+.check-field input{width:16px;height:16px;accent-color:#c3cbd3}
+.form-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);margin-top:6px}
+.form-actions-right{display:flex;gap:8px;flex-wrap:wrap}
+.editor{max-width:920px}
+.editor .panel{padding:22px}
+.editor-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.editor-title h2{margin:0;font-size:17px;font-weight:650;letter-spacing:-.02em}
+.empty{padding:26px 18px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #343b44;border-radius:11px;background:#14181c}
+.empty strong{display:block;margin-bottom:4px;color:#d4d9de;font-size:13px}
+.record{padding:15px 16px;margin-bottom:9px;border:1px solid var(--line);border-radius:11px;background:var(--panel);transition:border-color .15s,background .15s;min-width:0}
+.record:hover{border-color:#46505b;background:#191e23}
+.record.subrecord{margin-left:30px;border-left:2px solid #59636f;background:#15191e}
+.record-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.record-main{min-width:0;flex:1}
+.record-name{font-size:13px;font-weight:700;color:#e5e8eb;overflow-wrap:anywhere}
+.record-meta{margin-top:4px;color:var(--muted);font-size:10px}
+.record-value{flex:none;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.record-body{margin-top:10px;color:#c3c9cf;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.record-actions{display:flex;align-items:center;gap:5px;margin-top:11px;padding-top:9px;border-top:1px solid #292f36}
+.pills{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px}
+.pill{display:inline-flex;align-items:center;padding:3px 7px;border-radius:5px;background:#242a31;color:#adb5be;font-size:9px;font-weight:650;letter-spacing:.035em}
+.pill.green{background:#26332c;color:#a8c9b4}.pill.red{background:#3a2729;color:#dca4a7}.pill.gold{background:#342f25;color:#d0c19a}
+.inline-note{padding:11px 13px;border-left:2px solid #7d8996;background:#1b2025;color:#bac2ca;font-size:11px}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:11px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#1b2025;color:#87919b;font-weight:700;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+td{color:#cbd1d7}tr:last-child td{border-bottom:0}tbody tr:hover{background:#ffffff05}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap}
+.data-group{padding:14px 0;border-bottom:1px solid var(--line)}.data-group:last-child{border-bottom:0}.data-pairs{display:flex;flex-wrap:wrap;gap:7px}.data-pair{display:flex;align-items:center;gap:5px;padding:2px 0}
+.data-group-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.data-group-head b{font-size:12px}
+.attachments{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:10px}
+.attachments img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:8px;background:#0d1013;border:1px solid var(--line)}
+.lot-result{padding:14px;border:1px solid #3b444e;border-radius:9px;background:#1c2228}
+.lot-result .lot-size{display:block;margin:3px 0 5px;font-size:29px;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.lot-hint{color:var(--muted);font-size:10px}
+.period-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.period-card{padding:14px;border:1px solid var(--line);border-radius:9px;background:#15191e;min-width:0}
+.period-card-head{display:flex;justify-content:space-between;gap:9px;align-items:center;font-size:12px;font-weight:700}
+.period-card-stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;color:var(--muted);font-size:10px}
+.period-card .btn{margin-top:11px}
+.dialog-backdrop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#000a;backdrop-filter:blur(5px)}
+.dialog{width:min(420px,100%);padding:21px;border:1px solid #414a55;border-radius:13px;background:#1a1f25;box-shadow:0 25px 80px #0009}
+.dialog h3{margin:0 0 7px;font-size:16px}.dialog p{margin:0;color:var(--muted);font-size:12px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.error-text{color:var(--red);font-size:11px;margin-top:10px}.muted{color:var(--muted)}.tiny{font-size:10px;color:var(--faint)}
+#app-view{min-height:240px}
+@media(max-width:1050px){.main{padding-right:26px;padding-left:26px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .sidebar{inset:auto 0 0;width:100%;height:auto;max-height:86px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--line);background:#14171af5;backdrop-filter:blur(16px);overflow-x:auto;overflow-y:hidden;display:flex;flex-direction:row;align-items:center;gap:8px}
+ .brand,.nav-label,.sidebar-foot{display:none}.nav-group{display:flex;flex:none;gap:3px;margin:0}.nav-link{width:auto;min-width:76px;min-height:58px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:5px 7px;font-size:9px;text-align:center}.nav-icon{font-size:16px}
+ .main{margin:0;padding:17px 13px calc(108px + env(safe-area-inset-bottom,0px))}.topline{margin-bottom:20px;font-size:9px}.page-head{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:17px;padding-bottom:14px}.page-actions{width:100%}.grid{gap:8px}.metric{padding:12px}.metric-value{font-size:22px}.panel{padding:15px;margin-bottom:9px}.record{padding:13px}.record.subrecord{margin-left:15px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.editor .panel{padding:16px}.toolbar{align-items:stretch}.toolbar-left{width:100%}.toolbar-left .field{flex:1}.toolbar>.btn{width:100%}.period-grid{grid-template-columns:1fr}.section-head{margin-top:20px}
 }
-button.go,.go{
-  background:#e2e7ed;color:#11161d;border:1px solid #e2e7ed;
-  border-radius:10px;font-weight:700;letter-spacing:.01em;
-  box-shadow:0 5px 16px rgba(0,0,0,.12)
-}
-button.go:hover,.go:hover{background:#fff;border-color:#fff}
-.c{
-  margin:0 0 13px;padding:19px 20px;border-radius:var(--radius);
-  background:linear-gradient(145deg,rgba(22,28,37,.96),rgba(16,20,27,.98));
-  border:1px solid #28313d;box-shadow:var(--shadow)
-}
-.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:0 0 13px}
-.g .c{margin:0;min-width:0}
-.g>.c:last-child:nth-child(odd){grid-column:auto}
-.c>b:first-child{font-size:14px;font-weight:700;letter-spacing:.01em}
-.m{color:var(--mut);font-size:11px;letter-spacing:.025em}
-b.v{display:block;margin-top:8px;font-size:clamp(23px,2.1vw,30px);font-weight:650;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-.hero b{font-size:clamp(36px,4vw,54px);letter-spacing:-.055em}
-.row{gap:16px}
-.sym{font-size:16px;font-weight:700;letter-spacing:.015em}
-.pl{font-size:22px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.up{color:var(--up)!important}.dn{color:var(--dn)!important}
-.t{border-left:2px solid var(--up)}.t.neg{border-left-color:var(--dn)}
-.tag{padding:4px 8px;border-radius:6px;background:#242c37;color:#aab4c1;font-size:10px;font-weight:650;letter-spacing:.045em}
-.tag.up{background:#8fbea71b;color:var(--up)!important}
-.tag.dn{background:#d58d911b;color:var(--dn)!important}
-.chips{gap:6px;margin:12px 0}
-label{display:block;margin:0 0 14px;color:#a2acb9;font-size:12px;font-weight:600;letter-spacing:.015em}
-label>input,label>select,label>textarea{display:block;margin-top:7px;color:var(--fg)}
-label.chk{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #252d38;color:#cbd2dc;font-size:13px;font-weight:450}
-label.chk>input{width:17px;height:17px;flex:none;margin:0;accent-color:#c5ced8}
-textarea{resize:vertical;min-height:96px}
-form.c{padding:24px}
-form>button{margin-top:8px}
-form .go{min-height:44px}
-p:has(>[data-new]){display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
-button[data-new]{width:auto;min-width:150px;padding:12px 16px}
-[data-new="trade"]{width:auto}
-#view>label{max-width:320px;margin-bottom:16px}
-#view>p{margin-top:0}
-#view>p>.go{min-height:43px;padding:11px 17px}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-img{display:block;max-width:100%;max-height:340px;object-fit:contain;border-radius:10px;margin-top:10px}
-.warn{padding:10px 12px;border:1px solid #d58d9133;background:#d58d9110;color:#e1a3a6;border-radius:9px}
-.ring{border:1px solid #35404e}
-.ring i{background:#111720}
-input[type=date],input[type=datetime-local]{min-height:44px}
-input[type=file]{padding:9px;background:#111720}
-#view [data-id]{cursor:pointer;transition:border-color .16s,transform .16s}
-#view [data-id]:hover{border-color:#4a5665}
-#view .c[data-id]:active{transform:scale(.998)}
-#view>div.c:has(>div[style*="grid-template-columns:repeat(7"]){padding:20px}
-#view button[data-m]{width:36px;height:36px;padding:0;font-size:20px}
-#view [style*="grid-template-columns:repeat(7"]>div{
-  min-height:42px;display:grid;place-items:center;border:1px solid #28313d;
-  border-radius:8px;background:#111720;color:#b8c1cc;font-size:12px
-}
-#err{color:var(--dn)}
-::selection{background:#dce3eb;color:#11161d}
-
-/* Desktop: more room for analytics and trade history */
-@media(min-width:1100px){
-  main{margin-left:238px;padding:38px clamp(28px,4vw,64px) 70px}
-  #view{max-width:1320px}
-  #view>.g{grid-template-columns:repeat(4,minmax(0,1fr))}
-  #view>.c.hero,#view>.hero{min-height:150px}
-  #view form.c{max-width:980px}
-  #view form.c:has(input[name="in"]){max-width:1120px}
-  #view form.c:has(input[name="in"]) label{display:inline-block;width:calc(50% - 9px);vertical-align:top;margin-right:10px}
-  #view form.c:has(input[name="in"]) label:has(textarea),
-  #view form.c:has(input[name="in"]) label:has(input[type="file"]){width:100%}
-}
-@media(min-width:1500px){
-  main{padding-left:58px;padding-right:58px}
-  #view{max-width:1420px}
-}
-/* Tablet */
-@media(min-width:761px) and (max-width:1099px){
-  main{padding:28px 24px 100px}
-  #nav{inset:auto 0 0;width:100%;height:auto;min-height:72px;flex-direction:row;justify-content:space-around;gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line)}
-  #nav:before{display:none}
-  #nav button{flex:1;min-width:0;justify-content:center;flex-direction:column;gap:4px;padding:6px 2px;font-size:10px}
-  #nav button svg{width:19px;height:19px}
-}
-/* Mobile */
-@media(max-width:760px){
-  body{font-size:14px;background:linear-gradient(180deg,#0c1016 0%,#090b0f 38%)}
-  main{padding:18px 14px calc(94px + env(safe-area-inset-bottom,0px));margin:0;width:100%}
-  main:before{margin:0 0 19px;padding:2px 3px;font-size:9px;letter-spacing:.16em}
-  #view{max-width:none}
-  #nav{
-    inset:auto 0 0;width:100%;height:auto;min-height:68px;
-    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
-    background:rgba(12,15,21,.97);border:0;border-top:1px solid #28313d;
-    box-shadow:0 -10px 30px rgba(0,0,0,.25);backdrop-filter:blur(20px)
-  }
-  #nav:before{display:none}
-  #nav button{
-    min-width:0;min-height:52px;padding:5px 1px 3px;gap:4px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    border:0;border-radius:9px;font-size:9px;line-height:1.15;color:#7f8997
-  }
-  #nav button svg{width:19px;height:19px}
-  #nav button.on{background:#ffffff0b;color:#edf0f4}
-  .c{padding:16px;margin-bottom:10px;border-radius:14px}
-  .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}
-  .g .c{padding:14px}
-  b.v{font-size:22px}
-  .hero b{font-size:36px}
-  .pl{font-size:19px}
-  .row{align-items:flex-start}
-  button,input,select,textarea{font-size:16px}
-  label{font-size:12px;margin-bottom:12px}
-  form.c{padding:17px}
-  p:has(>[data-new]){display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  button[data-new]{width:100%;min-width:0;padding:12px 8px;font-size:13px}
-  #view>label{max-width:none}
-  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .shots img{width:100%;max-height:220px}
-  #view [style*="grid-template-columns:repeat(7"]>div{min-height:36px;font-size:11px}
-}
-@media(max-width:380px){
-  main{padding-left:10px;padding-right:10px}
-  #nav button{font-size:8px}
-  .g{gap:7px}
-  .g .c{padding:12px}
-  b.v{font-size:20px}
-  .c{padding:14px}
-}
-
-
-/* Notion-like information architecture */
-#nav{overflow-y:auto;scrollbar-width:thin}
-.nav-group{display:flex;flex-direction:column;gap:4px;margin:0 0 22px}
-.nav-label{padding:10px 12px 7px;color:#6f7a88;font-size:9px;font-weight:750;letter-spacing:.17em}
-.nav-icon{display:inline-grid;place-items:center;width:20px;flex:none;color:#aab4c1;font-size:16px}
-.page-head{margin:0 0 25px;padding:4px 0 17px;border-bottom:1px solid var(--line)}
-.page-head .eyebrow{font-size:9px;letter-spacing:.17em;color:#75808e;font-weight:700}
-.page-head h1{margin:9px 0 4px;font-size:clamp(25px,3vw,34px);font-weight:620;letter-spacing:-.045em}
-.page-head p{margin:0}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 11px;color:#cbd2dc;font-size:13px}
-.toolbar{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 14px}
-.toolbar label{width:min(310px,100%);margin:0}
-.toolbar button{white-space:nowrap}
-#view button:not(.go){background:#141a22;border-color:#2b3440}
-#view button:not(.go):hover{background:#1b222c}
-#view .page-head+ .g{margin-top:0}
-@media(max-width:1099px){
- #nav{inset:auto 0 0;width:100%;height:auto;max-height:92px;display:flex;flex-direction:row;align-items:stretch;gap:14px;overflow-x:auto;overflow-y:hidden;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--line)}
- #nav:before{display:none}
- .nav-group{flex:none;flex-direction:row;align-items:center;gap:4px;margin:0}
- .nav-label{display:none}
- #nav button{width:auto;min-width:78px;min-height:54px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:5px 7px;font-size:9px}
- .nav-icon{font-size:17px}
- main{padding-bottom:120px}
-}
-@media(max-width:760px){
- .toolbar{align-items:stretch}
- .toolbar label{flex:1}
- .toolbar button{font-size:13px;padding:10px}
- .page-head{margin-bottom:18px;padding-bottom:13px}
- .section-title{margin-top:19px}
-}
-
-</style></head><body><main><nav id="nav"></nav><div id="view"><p class="m">Загрузка…</p></div></main>
+@media(max-width:360px){.main{padding-left:10px;padding-right:10px}.nav-link{min-width:68px;font-size:8px}.grid{gap:6px}.metric{padding:10px}.metric-value{font-size:20px}.record-top{gap:8px}.record-value{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main"><div class="main-inner">
+    <div class="topline"><span>EDGE JOURNAL <span style="color:#555f69">/</span> TRADING WORKSPACE</span><span class="sync-state"><i class="sync-dot"></i><span id="sync-label">Connecting</span></span></div>
+    <div id="app-view"><div class="empty">Connecting to your journal…</div></div>
+  </div></main>
+</div>
+<div id="dialog-root"></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const PAGES=[['ROUTINE',[['journal','Trading Journal','▤'],['plan','Trading Plan','◫'],['notes','Notes','▧']]],['PERFORMANCE ANALYSIS',[['mpa','MPA · Monthly','◷'],['qpa','QPA · Quarterly','◴']]],['DATA',[['accounts','Accounts','▣'],['payouts','Payouts','↗'],['archive','Archive Accounts','▤'],['data','Data & Watchlist','⌘']]],['WORKSPACE',[['card','Trader’s Card','◉'],['discipline','Discipline','◇'],['overview','Overview','⌂']]]],V=['Вошёл не по плану','Подвинул стоп','Отбивал минус','Хотел ускорить','Жадность / FOMO'];
-let col,assets,dl,docs=[],page='overview',edit=null,acc='';
-const of=k=>docs.filter(d=>d.kind===k);
-const trades=()=>of('trade').filter(t=>!acc||t.acc===acc).sort((a,b)=>a.in.localeCompare(b.in));
-const pnl=t=>t.pct!==''&&t.pct!=null?+t.pct:t.res==='win'?t.risk*t.rr:t.res==='loss'?-t.risk:0;
-const rOf=t=>t.risk>0?pnl(t)/t.risk:0;
-function breaks(t){const a=[...(t.v||[])];if(+t.risk>1)a.push('Риск больше 1%');
-if(of('trade').some(p=>p.id!==t.id&&p.res==='loss'&&p.out&&p.in<t.in&&new Date(t.in)-new Date(p.out)<36e5))a.push('Не выждал час после минуса');return a}
-const f=n=>(Math.round(n*100)/100).toString();
-const card=(n,v,c='')=>`<div class="c"><span class="m">${n}</span><b class="v ${c}">${v}</b></div>`;
-const inp=(n,l,type,val,x='')=>`<label>${l}<input name="${n}" type="${type}" value="${esc(val)}" ${x}></label>`;
-const sel=(n,l,opts,val)=>`<label>${l}<select name="${n}">${opts.map(([v,t])=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
-const area=(n,l,val)=>`<label>${l}<textarea name="${n}" rows="4">${esc(val)}</textarea></label>`;
-const accOpts=()=>[['','Без счёта'],...of('account').map(a=>[a.id,a.name])];
-const SCH={day:['День',[['chk1','До торговли: план прочитан','check'],['chk2','До торговли: уровни и новости проверены','check'],['chk3','После: все сделки записаны','check'],['worked','Что сработало','area'],['failed','Что не сработало','area'],['next','План на завтра','area'],['step','Шаг для улучшения себя','text']]],week:['Неделя',[['narr','Тезис и нарратив: куда и почему идёт цена','area'],['watch','Список наблюдения','text'],['ideas','Торговые идеи и план на неделю','area'],['best','Лучшие сделки','area'],['errors','Ошибки','area'],['lessons','Выводы','area'],['worked','Что сработало','area'],['failed','Что не сработало','area'],['next','Что дальше','area'],['goal','Одна цель на неделю','text'],['done','Цель выполнена','check']]],play:['Плейбук',[['name','Название сетапа','text'],['rules','Правила','area'],['trig','Триггер входа','text'],['exit','Выход','text'],['shot','Пример','file']]],miss:['Пропущенная сделка',[['sym','Инструмент','text'],['setup','Сетап','text'],['why','Почему не вошёл','area'],['shot','Скриншот','file']]]};
-function review(){return `<p>${Object.entries(SCH).map(([k,s])=>`<button class="go" data-new="${k}">+ ${s[0]}</button>`).join(' ')}</p>`+docs.filter(d=>SCH[d.kind]).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(d=>`<div class="c" data-id="${esc(d.id)}"><b>${SCH[d.kind][0]}</b> <span class="m">${esc(d.date)}</span>${SCH[d.kind][1].filter(([n,,y])=>d[n]&&y!=='file').map(([n,l,y])=>`<div style="white-space:pre-wrap"><span class="m">${l}:</span> ${y==='check'?'да':esc(d[n])}</div>`).join('')}${d.shot?`<img data-shot="${esc(d.shot)}" alt="">`:''}</div>`).join('')+(dl?'<button data-a="exp">Скачать резервную копию</button>':'')}
-function form(t){const k=t.kind;let h='<form class="c">';
-if(k==='trade')h+=inp('in','Вход','datetime-local',t.in,'required')+inp('out','Выход','datetime-local',t.out)+inp('sym','Инструмент','text',t.sym,'required')+sel('acc','Счёт',accOpts(),t.acc||'')+sel('dir','Направление',[['buy','Покупка'],['sell','Продажа']],t.dir)+sel('res','Результат',[['win','Плюс'],['loss','Минус'],['be','Безубыток']],t.res)+inp('risk','Риск, %','number',t.risk??1,'step="any" min="0" required')+inp('rr','RR','number',t.rr??2,'step="any"')+inp('pct','Итог в % (можно не заполнять)','number',t.pct,'step="any"')+inp('setup','Сетап (модель входа)','text',t.setup)+sel('tf','Таймфрейм входа',['M1','M5','M15','M30','H1','H4','D1'].map(x=>[x,x]),t.tf||'M15')+sel('execution','Execution',[['Clean','Clean'],['Good','Good'],['Average','Average'],['Poor','Poor'],['Mistake','Mistake']],t.execution||'')+sel('style','Trading Style',[['Scalp','Scalp'],['Intraday','Intraday'],['Swing','Swing'],['Position','Position']],t.style||'')+inp('mainTrade','Main Trade ID (optional)','text',t.mainTrade)+sel('ses','Сессия',['Азия','Лондон','Нью-Йорк'].map(x=>[x,x]),t.ses||'Лондон')+sel('score','Оценка входа',['A+','A','B','C'].map(x=>[x,x]),t.score||'B')+sel('emo','Эмоция',['Спокоен','Надежда','Страх','Злость','Азарт'].map(x=>[x,x]),t.emo)+V.map((v,i)=>`<label class="chk"><input type="checkbox" name="v${i}" ${t.v?.includes(v)?'checked':''}>${v}</label>`).join('')+inp('trig','Триггер входа','text',t.trig)+inp('why','Причина выхода','text',t.why)+inp('mae','Макс. ход против тебя, в R','number',t.mae,'step="any"')+inp('mfe','Макс. ход в твою пользу, в R','number',t.mfe,'step="any"')+`<label class="chk"><input type="checkbox" name="best" ${t.best?'checked':''}>Лучшая сделка</label>`+area('note','Почему вошёл и что чувствовал',t.note)+(assets?'<label>Скриншот до входа<input name="shot" type="file" accept="image/*"></label><label>Скриншот после выхода<input name="shot2" type="file" accept="image/*"></label>':'');
-if(k==='account')h+=inp('name','Название счёта / проп-фирма','text',t.name,'required')+inp('size','Starting Equity, $','number',t.size,'step="any"')+inp('equity','Current Equity, $','number',t.equity??t.size,'step="any"')+inp('dd','Max Drawdown, %','number',t.dd??10,'step="any"')+inp('goal','Profit Target, %','number',t.goal??8,'step="any"')+sel('riskMode','Risk Calculation',[['Static','Static'],['Dynamic','Dynamic']],t.riskMode||'Static')+sel('stage','Status',[['Not started','Not started'],['Ongoing','Ongoing'],['Live','Live'],['Waiting Payment','Waiting Payment'],['Demo','Demo'],['Passed','Passed'],['Failed','Failed']],t.stage||'Ongoing')+`<label class="chk"><input type="checkbox" name="archived" ${t.archived?'checked':''}>Переместить в архив</label>`;
-if(k==='note')h+=inp('date','Дата','date',t.date||new Date().toLocaleDateString('sv'),'required')+sel('type','Тип',['MPA','QPA','План на день','Заметка'].map(x=>[x,x]),t.type)+inp('sym','Инструмент','text',t.sym)+area('text','Разбор',t.text)+(assets?'<label>Скриншот<input name="shot" type="file" accept="image/*"></label>':'');
-if(k==='payout')h+=inp('name','Payout','text',t.name,'required')+sel('acc','Account',accOpts(),t.acc||'')+inp('amount','Amount, $','number',t.amount,'step="any" required')+inp('date','Date','date',t.date||new Date().toLocaleDateString('sv'),'required')+inp('reference','Payment reference / note','text',t.reference)+(assets?'<label>Confirmation<input name="shot" type="file" accept="image/*"></label>':'');
-if(k==='pair')h+=inp('name','Asset / Pair','text',t.name,'required')+sel('market','Market',[['Forex','Forex'],['Crypto','Crypto'],['Indices','Indices'],['Metals','Metals']],t.market||'Forex')+`<label class="chk"><input type="checkbox" name="watch" ${t.watch!==false?'checked':''}>Show in Watchlist</label>`+area('note','Notes',t.note);
-if(k==='dayplan')h+=inp('date','Date','date',t.date||new Date().toLocaleDateString('sv'),'required')+sel('narrative','Narrative',[['Bullish','Bullish'],['Bearish','Bearish'],['Neutral','Neutral'],['Day off','Day off']],t.narrative||'Neutral')+sel('pair','Primary pair',[...of('pair').map(x=>[x.name,x.name])],t.pair||'')+area('plan','Daily plan',t.plan)+area('levels','Key levels / news',t.levels)+area('review','End-of-day review',t.review);
-if(k==='weekplan')h+=inp('date','Week starting','date',t.date||new Date().toLocaleDateString('sv'),'required')+sel('narrative','Weekly narrative',[['Bullish','Bullish'],['Bearish','Bearish'],['Neutral','Neutral']],t.narrative||'Neutral')+area('watch','Watchlist',t.watch)+area('ideas','Trading ideas and plan',t.ideas)+area('goal','One goal for this week',t.goal)+area('lessons','Lessons / review',t.lessons);
-if(k==='analysis')h+=inp('date','Period','month',t.date||new Date().toLocaleDateString('sv').slice(0,7),'required')+area('market','Market context',t.market)+area('performance','Performance review',t.performance)+area('mistakes','Mistakes / patterns',t.mistakes)+area('actions','Action points',t.actions);
-
-if(SCH[k])h+=`<b>${SCH[k][0]}</b>`+inp('date','Дата','date',t.date||new Date().toLocaleDateString('sv'),'required')+SCH[k][1].map(([n,l,y])=>y==='area'?area(n,l,t[n]):y==='check'?`<label class="chk"><input type="checkbox" name="${n}" ${t[n]?'checked':''}>${l}</label>`:y==='file'?(assets?`<label>${l}<input name="shot" type="file" accept="image/*"></label>`:''):inp(n,l,'text',t[n])).join('');
-return h+`<button class="go">Сохранить</button> <button type="button" data-a="cancel">Отмена</button> ${t.id?'<button type="button" data-a="del">Удалить</button>':''}<p id="err" class="dn"></p></form>`}
-function stats(){const t=trades(),p=t.map(pnl),w=t.filter(x=>x.res==='win').length,l=t.filter(x=>x.res==='loss').length;
-let s=0,peak=0,dd=0;const eq=[0];p.forEach(x=>{s+=x;eq.push(s);peak=Math.max(peak,s);dd=Math.max(dd,peak-s)});
-const mins=t.filter(x=>x.out).map(x=>(new Date(x.out)-new Date(x.in))/6e4),am=mins.length?Math.round(mins.reduce((a,b)=>a+b,0)/mins.length):0,months=new Set(t.map(x=>x.in.slice(0,7))).size||1;
-const mn=Math.min(...eq),r=Math.max(...eq)-mn||1,pts=eq.map((y,i)=>`${i/(eq.length-1||1)*300},${95-(y-mn)/r*90}`).join(' ');
-const group=(title,key)=>{const g={};t.forEach(x=>(g[key(x)]??=[]).push(x));return `<div class="c"><b>${title}</b>${Object.entries(g).map(([k,a])=>`<div>${esc(k)}: ${a.length} сд., ${f(a.reduce((n,x)=>n+pnl(x),0))}%</div>`).join('')}</div>`};
-const wr=w+l?Math.round(w/(w+l)*100):0,area='0,100 '+pts+' 300,100';
-return `<div class="c hero"><div class="row"><div><span class="m">Общий результат</span><b class="${s<0?'dn':'up'}">${s>0?'+':''}${f(s)}%</b><span class="m">Винрейт по ${w+l} сделкам</span></div><div class="ring" style="background:conic-gradient(var(--up) ${wr}%,${w+l?'var(--dn)':'var(--line)'} 0)"><i>${w+l?wr+'%':'—'}</i></div></div><svg viewBox="0 0 300 100" width="100%" style="margin-top:12px"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c6cff" stop-opacity=".5"/><stop offset="1" stop-color="#7c6cff" stop-opacity="0"/></linearGradient></defs><polygon points="${area}" fill="url(#gr)"/><polyline points="${pts}" fill="none" stroke="#9d90ff" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div class="g">${card('Сделки (плюс / минус / б/у)',`${t.length} (${w}/${l}/${t.length-w-l})`)}${card('В среднем за месяц',f(s/months)+'%')}${card('Средний RR плюсовых',w?f(t.filter(x=>x.res==='win').reduce((n,x)=>n+rOf(x),0)/w):'—')}${card('Макс. просадка',f(dd)+'%','dn')}${card('Время в позиции',`${Math.floor(am/60)} ч ${am%60} мин`)}${['mae','mfe'].map((k,i)=>{const a=t.filter(x=>x[k]);return card(i?'Средний ход в пользу':'Средний ход против',a.length?f(a.reduce((n,x)=>n+Math.abs(x[k]),0)/a.length)+'R':'—')}).join('')}</div>${calendar(t)}${group('По сетапам',x=>x.setup||'Не указан')}${group('По сессиям',x=>x.ses||'Не указана')}${group('По оценке входа',x=>x.score||'—')}${group('По инструментам',x=>x.sym.toUpperCase())}${group('По эмоциям',x=>x.emo)}${group('По дням недели',x=>new Date(x.in).toLocaleDateString('ru',{weekday:'long'}))}`}
-let mon=new Date();mon.setDate(1);
-function calendar(t){const y=mon.getFullYear(),m=mon.getMonth(),key=y+'-'+String(m+1).padStart(2,'0'),pad=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate();let h='<div></div>'.repeat(pad);
-for(let i=1;i<=len;i++){const a=t.filter(x=>x.in.startsWith(key+'-'+String(i).padStart(2,'0'))),s=a.reduce((n,x)=>n+pnl(x),0);h+=`<div style="background:${a.length?(s<0?'#ff5d7326':'#2ee6a626'):'#1a1f2b'};border-radius:8px;min-height:42px;padding:2px;font-size:11px">${i}${a.length?`<div class="${s<0?'dn':'up'}">${f(s)}%</div>`:''}</div>`}
-return `<div class="c"><button data-m="-1">‹</button> <b>${mon.toLocaleDateString('ru',{month:'long',year:'numeric'})}</b> <button data-m="1">›</button><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px">${h}</div></div>`}
-function discipline(){const all=of('trade').sort((a,b)=>a.in.localeCompare(b.in));let n=0,l=0,done=false;const c={};
-all.forEach(t=>{const b=breaks(t);if(b.length){n=l=0;b.forEach(x=>c[x]=(c[x]||0)+1)}else{n++;if(t.res==='loss')l++;if(n>=10&&l>=3)done=true}});
-return `<div class="c"><b>Калькулятор лота</b><label>Размер счёта, $<input class="calc" id="cs" type="number" value="${esc(of('account')[0]?.size||'')}"></label><label>Риск, %<input class="calc" id="cr" type="number" step="any" value="1"></label><label>Инструмент<select class="calc" id="ci"><option value="10">Форекс (EURUSD, GBPUSD): стоп в пунктах</option><option value="100">Золото: стоп в долларах цены</option></select></label><label>Стоп<input class="calc" id="ct" type="number" step="any"></label><b id="lot">Впиши счёт и стоп</b></div><div class="c"><b>Перед входом</b>${['Вход по моему плану','Стоп-лосс определён','Риск не больше 1%','Я спокоен и не отбиваю минус','Я сильно удивлюсь, если выбьет по стопу'].map(x=>`<label class="chk"><input type="checkbox" class="pre">${x}</label>`).join('')}<b id="verdict" class="dn">Пока не входи</b></div><div class="g">${card('Чистых сделок подряд',n+' из 10',done?'up':'')}${card('Из них минусовых (нужно 3)',l)}</div><div class="c" style="margin-top:8px">${done?'Проверка пройдена ✅':'Любое нарушение обнуляет счётчик.'}</div><div class="c"><b>Цена нарушений</b><div>Итог сделок с нарушениями: ${f(all.filter(t=>breaks(t).length).reduce((a,t)=>a+pnl(t),0))}%</div></div><div class="c"><b>Частые нарушения</b>${Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div>${esc(k)}: ${v}</div>`).join('')||'<div class="m">Пока нет</div>'}</div>`}
-const IC=['M4 6h16M4 12h16M4 18h10','M4 20V10M10 20V4M16 20v-7M22 20H2','M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4','M3 7h18v12H3zM3 11h18M16 15h2','M6 3h12v18H6zM9 8h6M9 12h6M9 16h3','M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18'];
-
-const pageTitle={journal:'Trading Journal',plan:'Trading Plan',notes:'Notes',mpa:'Monthly Performance Analysis',qpa:'Quarterly Performance Analysis',accounts:'Accounts',payouts:'Payouts',archive:'Archive Accounts',data:'Data & Watchlist',card:'Trader’s Card',discipline:'Discipline',overview:'Overview'};
-function pageHeader(title,sub=''){return `<div class="page-head"><div class="eyebrow">THE EDGE JOURNAL / ${page.toUpperCase()}</div><h1>${title}</h1>${sub?`<p class="m">${sub}</p>`:''}</div>`}
-function sectionTitle(title,action=''){return `<div class="section-title"><b>${title}</b>${action}</div>`}
-function tradeRows(list){return list.slice().sort((a,b)=>(b.in||'').localeCompare(a.in||'')).map(t=>{const x=pnl(t),br=breaks(t);return `<div class="c t ${x<0?'neg':''}" data-id="${esc(t.id)}"><div class="row"><div><b class="sym">${t.best?'★ ':''}${esc((t.sym||'—').toUpperCase())}</b> <span class="tag">${esc(t.dir==='buy'?'LONG':t.dir==='sell'?'SHORT':'TRADE')}</span><div class="m">${esc(t.in?new Date(t.in).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—')} · ${esc(t.acc?of('account').find(a=>a.id===t.acc)?.name||'Account':'No account')}</div></div><b class="pl ${x<0?'dn':'up'}">${x>0?'+':''}${f(x)}%</b></div><div class="chips">${[t.setup,t.tf,t.ses,t.execution,t.style].filter(Boolean).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>${br.length?`<div class="warn">⚠ ${esc(br.join(', '))}</div>`:''}${t.note?`<div>${esc(t.note)}</div>`:''}<div class="shots">${[t.shot,t.shot2].filter(Boolean).map(k=>`<img data-shot="${esc(k)}" alt="Trade chart">`).join('')}</div></div>`}).join('')}
-function overviewPage(){
- const ts=of('trade'),p=ts.map(pnl),sum=p.reduce((a,b)=>a+b,0),w=ts.filter(t=>t.res==='win').length,l=ts.filter(t=>t.res==='loss').length;
- return pageHeader('Overview','A compact view of your trading activity and current workspace.')+
- `<div class="g">${card('Net result',`${sum>0?'+':''}${f(sum)}%`,sum<0?'dn':'up')}${card('Total trades',ts.length)}${card('Win rate',w+l?f(w/(w+l)*100)+'%':'—')}${card('Active accounts',of('account').filter(a=>!a.archived).length)}</div>`+
- `<div class="g"><div class="c"><b>ROUTINE</b><p class="m">Daily workflow and trade records</p><button data-page="journal">Trading Journal →</button> <button data-page="plan">Trading Plan →</button> <button data-page="notes">Notes →</button></div><div class="c"><b>PERFORMANCE ANALYSIS</b><p class="m">Monthly and quarterly review</p><button data-page="mpa">MPA →</button> <button data-page="qpa">QPA →</button></div><div class="c"><b>DATA</b><p class="m">Accounts, payouts, markets and reference lists</p><button data-page="accounts">Accounts →</button> <button data-page="data">Data & Watchlist →</button></div><div class="c"><b>TRADER’S CARD</b><p class="m">Your overall performance profile</p><button data-page="card">Open Trader’s Card →</button></div></div>`+
- sectionTitle('Recent trades')+(ts.length?tradeRows(ts.slice(-5)):'<div class="c m">No trades recorded yet.</div>');
-}
-function journalPage(){
- const list=trades();
- return pageHeader('Trading Journal','Trade log · main trades · sub-trades · execution review')+
- `<div class="toolbar"><label>Account<select id="flt">${[['','All accounts'],...accOpts().slice(1)].map(([v,n])=>`<option value="${esc(v)}" ${v===acc?'selected':''}>${esc(n)}</option>`).join('')}</select></label><button class="go" data-new="trade">＋ New trade</button></div>`+
- `<div class="g">${card('Trades',list.length)}${card('Net result',f(list.reduce((n,t)=>n+pnl(t),0))+'%')}</div>`+
- sectionTitle('Trade history',`<span class="m">${list.length} records</span>`)+(list.length?tradeRows(list):'<div class="c m">No trades yet. Add your first trade.</div>');
-}
-function planPage(){
- const d=of('dayplan').sort((a,b)=>(b.date||'').localeCompare(a.date||'')),w=of('weekplan').sort((a,b)=>(b.date||'').localeCompare(a.date||'')),p=of('plan')[0]||{};
- return pageHeader('Trading Plan','Pre-market preparation, narrative, watchlist and review.')+
- `<div class="g"><div class="c"><b>DAILY PLAN</b><p class="m">Bias, levels, news and end-of-day review.</p><button class="go" data-new="dayplan">＋ New daily plan</button></div><div class="c"><b>WEEKLY PLAN</b><p class="m">Weekly narrative, watchlist and objectives.</p><button class="go" data-new="weekplan">＋ New weekly plan</button></div></div>`+
- sectionTitle('Weekly plans')+(w.length?w.map(x=>`<div class="c" data-id="${esc(x.id)}"><div class="row"><b>${esc(x.narrative||'Weekly plan')}</b><span class="m">${esc(x.date)}</span></div><p>${esc(x.goal||x.ideas||'')}</p></div>`).join(''):'<div class="c m">No weekly plans yet.</div>')+
- sectionTitle('Daily plans')+(d.length?d.map(x=>`<div class="c" data-id="${esc(x.id)}"><div class="row"><b>${esc(x.narrative||'Daily plan')}</b><span class="m">${esc(x.date)}</span></div><p>${esc(x.plan||'')}</p><div class="m">${esc(x.pair||'')}</div></div>`).join(''):'<div class="c m">No daily plans yet.</div>')+
- `<form class="c" data-plan><b>Core trading rules</b>${area('plan','Permanent rules / trading plan',p.plan)}<button class="go">Save rules</button><p id="err" class="m"></p></form>`;
-}
-function notesPage(){
- const ns=of('note').concat(of('analysis')).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- return pageHeader('Notes','Research, observations, market notes and personal trade reviews.')+
- `<div class="toolbar"><span class="m">NOTES DATABASE</span><button class="go" data-new="note">＋ New note</button></div>`+
- (ns.length?ns.map(x=>`<div class="c" data-id="${esc(x.id)}"><div class="row"><b>${esc(x.name||x.type||'Note')} ${x.sym?'· '+esc(x.sym):''}</b><span class="m">${esc(x.date||'')}</span></div><p style="white-space:pre-wrap">${esc(x.text||x.market||x.performance||'')}</p>${x.shot?`<img data-shot="${esc(x.shot)}" alt="Note attachment">`:''}</div>`).join(''):'<div class="c m">Your notes will appear here.</div>');
-}
-function performancePage(quarter=false){
- const key=quarter?'quarter':'month',groups={};
- of('trade').forEach(t=>{if(!t.in)return;const d=new Date(t.in),k=quarter?`${d.getFullYear()} · Q${Math.floor(d.getMonth()/3)+1}`:t.in.slice(0,7);(groups[k]??=[]).push(t)});
- const rows=Object.entries(groups).sort((a,b)=>b[0].localeCompare(a[0]));
- return pageHeader(quarter?'Quarterly Performance Analysis':'Monthly Performance Analysis',quarter?'Quarter-by-quarter results, quality and drawdown.':'Month-by-month results, account contribution and execution quality.')+
- `<div class="g">${card('Periods',rows.length)}${card('Trades analysed',of('trade').length)}${card('Overall result',f(of('trade').reduce((n,t)=>n+pnl(t),0))+'%')}</div>`+
- sectionTitle(quarter?'Quarterly results':'Monthly results')+(rows.length?rows.map(([k,a])=>{const s=a.reduce((n,t)=>n+pnl(t),0),w=a.filter(t=>t.res==='win').length,l=a.filter(t=>t.res==='loss').length;return `<div class="c"><div class="row"><b>${esc(k)}</b><b class="pl ${s<0?'dn':'up'}">${s>0?'+':''}${f(s)}%</b></div><div class="chips"><span class="tag">${a.length} trades</span><span class="tag">${w} wins</span><span class="tag">${l} losses</span><span class="tag">${w+l?f(w/(w+l)*100)+'% win rate':'—'}</span></div><div class="m">Accounts: ${[...new Set(a.map(t=>of('account').find(x=>x.id===t.acc)?.name).filter(Boolean))].map(esc).join(', ')||'—'}</div></div>`}).join(''):'<div class="c m">Add trades to populate performance analysis.</div>')+
- `<div class="c"><b>Written analysis</b><p class="m">Record context, patterns, mistakes and action points for this period.</p><button class="go" data-new="analysis">＋ Add analysis</button></div>`+
- of('analysis').filter(x=>x.date&&(quarter?x.date.slice(0,4)===String(new Date().getFullYear()):x.date.slice(0,7))).map(x=>`<div class="c" data-id="${esc(x.id)}"><b>${esc(x.date)}</b><p>${esc(x.performance||x.market||'')}</p></div>`).join('');
-}
-function accountsPage(archived=false){
- const list=of('account').filter(a=>!!a.archived===archived);
- return pageHeader(archived?'Archive Accounts':'Accounts',archived?'Hidden or completed accounts. History is retained.':'Account management · balances · risk model · drawdown · payout history.')+
- (!archived?`<p><button class="go" data-new="account">＋ New account</button></p>`:'')+
- (list.length?list.map(a=>{const ts=of('trade').filter(t=>t.acc===a.id),net=ts.reduce((n,t)=>n+pnl(t),0),paid=of('payout').filter(x=>x.acc===a.id).reduce((n,x)=>n+(+x.amount||0),0),bal=(+a.equity||+a.size||0)+net/100*(+a.size||0)-paid;return `<div class="c" data-id="${esc(a.id)}"><div class="row"><div><b>${esc(a.name)}</b><div class="m">${esc(a.stage||'Ongoing')} · ${esc(a.riskMode||'Static')} risk</div></div><b class="pl">${f(bal)} $</b></div><div class="g">${card('Starting equity',f(+a.size||0)+' $')}${card('Current equity',f(+a.equity||+a.size||0)+' $')}${card('Net trade result',f(net)+'%',net<0?'dn':'up')}${card('Payouts',f(paid)+' $')}</div><div class="m">Profit target: ${esc(a.goal??'—')}% · Max drawdown: ${esc(a.dd??'—')}%</div><div class="chips"><button data-toggle-archive="${esc(a.id)}">${archived?'Restore account':'Archive account'}</button></div></div>`}).join(''):'<div class="c m">No accounts in this section.</div>');
-}
-function payoutsPage(){
- const list=of('payout').sort((a,b)=>(b.date||'').localeCompare(a.date||'')),sum=list.reduce((n,x)=>n+(+x.amount||0),0);
- return pageHeader('Payouts','Track withdrawals and payment confirmations by account.')+
- `<div class="g">${card('Total payouts',f(sum)+' $')}${card('Payments',list.length)}</div><p><button class="go" data-new="payout">＋ Add payout</button></p>`+
- (list.length?list.map(x=>`<div class="c" data-id="${esc(x.id)}"><div class="row"><div><b>${esc(x.name||'Payout')}</b><div class="m">${esc(x.date||'')} · ${esc(of('account').find(a=>a.id===x.acc)?.name||'No account')}</div></div><b class="pl">${f(+x.amount||0)} $</b></div>${x.reference?`<p class="m">${esc(x.reference)}</p>`:''}</div>`).join(''):'<div class="c m">No payouts recorded yet.</div>');
-}
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const localDateTime=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+const money=n=>new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0);
+const num=n=>{const x=Number(n);return Number.isFinite(x)?x:0};
+const pct=n=>`${num(n)>0?'+':''}${num(n).toFixed(2)}%`;
+const uuid=()=>`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`;
+const PAGES=[
+ ['ROUTINE',[['journal','Trading Journal','▤'],['plan','Trading Plan','◫'],['notes','Notes','▧']]],
+ ['PERFORMANCE ANALYSIS',[['mpa','MPA · Monthly','◷'],['qpa','QPA · Quarterly','◴']]],
+ ['DATA',[['accounts','Accounts','▣'],['payouts','Payouts','↗'],['archive','Archive Accounts','▤'],['data','Data & Watchlist','⌘']]],
+ ["TRADER'S CARD",[['card','Trader’s Card','◉']]]
+];
+let docs=[],page='journal',edit=null,pendingDelete=null,accountFilter='',searchTerm='',syncChannel=null,loadBusy=false;
+const of=kind=>docs.filter(d=>d.kind===kind);
+const accounts=()=>of('account');
+const activeAccounts=()=>accounts().filter(a=>!a.archived);
+const trades=()=>of('trade');
+const pairs=()=>of('pair');
+const tradeById=id=>trades().find(t=>t.id===id);
+const accountById=id=>accounts().find(a=>a.id===id);
+const pnl=t=>{if(t.pct!==undefined&&t.pct!==null&&t.pct!=='')return num(t.pct);if(t.res==='win')return num(t.risk)*num(t.rr);if(t.res==='loss')return -num(t.risk);return 0};
+const tradeResult=t=>t.res==='win'?'Win':t.res==='loss'?'Loss':t.res==='be'?'Break even':t.res==='missed'?'Missed':t.res==='inprogress'?'In progress':'—';
+const directionLabel=v=>{const x=String(v||'').toLowerCase();return x==='buy'||x==='long'?'LONG':x==='sell'||x==='short'?'SHORT':String(v||'TRADE').toUpperCase();};
+const directionOptions=()=>[...new Set([...of('reference').filter(r=>r.group==='direction').map(r=>r.name),...refDefaults.direction])].map(v=>[v,v]);
+const resultClass=t=>pnl(t)>0?'positive':pnl(t)<0?'negative':'';
+const wins=a=>a.filter(t=>t.res==='win').length;
+const losses=a=>a.filter(t=>t.res==='loss').length;
+const winRate=a=>{const n=wins(a)+losses(a);return n?`${(wins(a)/n*100).toFixed(1)}%`:'—'};
+const totalPnl=a=>a.reduce((s,t)=>s+pnl(t),0);
+const minutesInTrade=t=>t.in&&t.out?Math.max(0,(new Date(t.out)-new Date(t.in))/60000):null;
+const fmtDate=v=>{if(!v)return '—';const d=new Date(v);return Number.isNaN(+d)?String(v):d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
+const fmtDateTime=v=>{if(!v)return '—';const d=new Date(v);return Number.isNaN(+d)?String(v):d.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+const pageInfo={journal:['Trading Journal','Your trade database, main trades and linked sub-trades.'],plan:['Trading Plan','Daily and weekly narratives, watchlists, plans and linked trades.'],notes:['Notes','A searchable knowledge base for market observations and trade reviews.'],mpa:['Monthly Performance Analysis','Monthly results, quality metrics and written review.'],qpa:['Quarterly Performance Analysis','Quarterly results, quality metrics and written review.'],accounts:['Accounts','Active accounts, equity, risk model and trading results.'],payouts:['Payouts','Withdrawals and payment confirmations linked to accounts.'],archive:['Archive Accounts','Passed and failed accounts retained as history.'],data:['Data & Watchlist','Pairs, markets and the reference databases used across the journal.'],card:['Trader’s Card','Your performance profile and position-size calculator.']};
+const header=(id,action='')=>{const [title,sub]=pageInfo[id]||['EDGE Journal',''];return `<header class="page-head"><div><div class="eyebrow">${esc(id==='card'?"TRADER'S CARD":id==='mpa'||id==='qpa'?'PERFORMANCE ANALYSIS':id==='data'?'DATA':id==='journal'||id==='plan'||id==='notes'?'ROUTINE':id.toUpperCase())}</div><h1>${esc(title)}</h1><p class="page-sub">${esc(sub)}</p></div>${action?`<div class="page-actions">${action}</div>`:''}</header>`};
+const section=(title,meta='')=>`<div class="section-head"><strong>${esc(title)}</strong>${meta?`<span>${esc(meta)}</span>`:''}</div>`;
+const metric=(label,value,extra='',cls='')=>`<div class="metric"><div class="metric-label">${esc(label)}</div><strong class="metric-value ${cls}">${value}</strong>${extra?`<div class="metric-foot">${esc(extra)}</div>`:''}</div>`;
+const empty=(title,desc='')=>`<div class="empty"><strong>${esc(title)}</strong>${esc(desc)}</div>`;
+const actions=id=>`<div class="record-actions"><button class="btn small" data-edit="${esc(id)}">Edit</button><button class="btn small danger" data-delete="${esc(id)}">Delete</button></div>`;
+const field=(name,label,type='text',value='',opts='')=>`<label class="field">${esc(label)}<input name="${esc(name)}" type="${type}" value="${esc(value)}" ${opts}></label>`;
+const selectField=(name,label,options,value='')=>`<label class="field">${esc(label)}<select name="${esc(name)}">${options.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(value)?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+const textArea=(name,label,value='',placeholder='')=>`<label class="field full">${esc(label)}<textarea name="${esc(name)}" placeholder="${esc(placeholder)}">${esc(value)}</textarea></label>`;
+const checkbox=(name,label,value=false)=>`<label class="check-field"><input type="checkbox" name="${esc(name)}" ${value?'checked':''}>${esc(label)}</label>`;
+const accountOptions=()=>[['','No account'],...accounts().map(a=>[a.id,a.name||'Untitled account'])];
+const pairNames=()=>pairs().map(p=>p.name).filter(Boolean);
+const pairOptions=()=>[['','Select pair'],...pairs().map(p=>[p.name,p.name])];
+const planOptions=()=>[['','No linked plan'],...of('plan').filter(p=>p.period!=='rules').map(p=>[p.id,p.name||`${p.period||'Plan'} · ${p.date||''}`])];
+const noteOptions=()=>[['','No linked note'],...of('note').map(n=>[n.id,n.name||'Untitled note'])];
+const parentTradeOptions=current=>[['','Main trade / no parent'],...trades().filter(t=>t.id!==current).map(t=>[t.id,`${(t.sym||'Trade').toUpperCase()} · ${fmtDate(t.in)}`])];
+const refDefaults={direction:['Long','Short'],entryTf:['M1','M5','M15','M30','H1','H4','D1'],tradingStyle:['Scalp','Intraday','Swing','Position'],execution:['Clean','Good','Average','Poor','Mistake']};
+const refOptions=key=>{const rows=of('reference').filter(r=>r.group===key).map(r=>r.name).filter(Boolean);return [...new Set([...rows,...(refDefaults[key]||[])])].map(x=>[x,x]);};
+function nav(){const el=$('#sidebar');el.innerHTML=`<div class="brand"><div class="brand-mark">EDGE / JOURNAL</div><div class="brand-sub">TRADING WORKSPACE</div></div>${PAGES.map(([g,items])=>`<div class="nav-group"><div class="nav-label">${esc(g)}</div>${items.map(([id,label,icon])=>`<button class="nav-link ${page===id?'active':''}" data-page="${id}"><span class="nav-icon">${icon}</span><span>${esc(label)}</span></button>`).join('')}</div>`).join('')}<div class="sidebar-foot">A QUIET PLACE FOR BETTER DECISIONS</div>`;}
+function recordCard({id,title,meta='',value='',body='',pills=[],cls='',extra=''}){return `<article class="record ${cls}" data-record="${esc(id)}"><div class="record-top"><div class="record-main"><div class="record-name">${esc(title)}</div>${meta?`<div class="record-meta">${esc(meta)}</div>`:''}</div>${value?`<strong class="record-value">${value}</strong>`:''}</div>${pills.length?`<div class="pills">${pills.map(p=>`<span class="pill ${esc(p.cls||'')}">${esc(p.label)}</span>`).join('')}</div>`:''}${body?`<div class="record-body">${esc(body)}</div>`:''}${extra}${actions(id)}</article>`;}
+function tradeCard(t,sub=false){const parent=t.mainTrade?tradeById(t.mainTrade):null,account=accountById(t.acc);const tags=[t.setup,t.tf,t.style,t.execution,t.ses].filter(Boolean).map(label=>({label}));const images=[t.shot,t.shot2].filter(Boolean).map(src=>`<img data-shot="${esc(src)}" alt="Trade screenshot">`).join('');return recordCard({id:t.id,title:`${t.best?'★ ':''}${(t.sym||'Trade').toUpperCase()} · ${directionLabel(t.dir)}`,meta:`${fmtDateTime(t.in)} · ${account?.name||'No account'} · ${tradeResult(t)}`,value:`<span class="${resultClass(t)}">${pct(pnl(t))}</span>`,pills:[...tags,{label:`Risk ${num(t.risk).toFixed(2)}%`},...(parent?[{label:`Sub-trade of ${(parent.sym||'Trade').toUpperCase()}`}]:[])],body:t.note||t.why||'',cls:`${sub?'subrecord ':''}${pnl(t)<0?'loss-record':''}`,extra:images?`<div class="attachments">${images}</div>`:''});}
+function groupedTrades(list){const ids=new Set(list.map(t=>t.id));const mains=list.filter(t=>!t.mainTrade||!ids.has(t.mainTrade));const used=new Set();let html='';mains.forEach(t=>{used.add(t.id);html+=tradeCard(t);const subs=list.filter(x=>x.mainTrade===t.id).sort((a,b)=>(a.in||'').localeCompare(b.in||''));subs.forEach(s=>{used.add(s.id);html+=tradeCard(s,true)});});list.filter(t=>!used.has(t.id)).forEach(t=>html+=tradeCard(t,true));return html;}
+function journalPage(){let list=trades().slice();if(accountFilter)list=list.filter(t=>t.acc===accountFilter);if(searchTerm)list=list.filter(t=>`${t.sym} ${t.setup} ${t.note} ${t.why}`.toLowerCase().includes(searchTerm.toLowerCase()));list.sort((a,b)=>(b.in||'').localeCompare(a.in||''));return header('journal',`<button class="btn" data-new="trade">＋ Add trade</button><button class="btn primary" data-new="trade-main">＋ New main trade</button>`)+`<div class="toolbar"><div class="toolbar-left"><label class="field" style="min-width:150px;max-width:240px">Account<select id="account-filter">${[['','All accounts'],...accounts().map(a=>[a.id,a.name])].map(([v,l])=>`<option value="${esc(v)}" ${v===accountFilter?'selected':''}>${esc(l)}</option>`).join('')}</select></label><label class="field" style="min-width:180px;max-width:300px">Search<input id="trade-search" type="search" value="${esc(searchTerm)}" placeholder="Pair, setup, note…"></label></div><span class="tiny">${list.length} records</span></div><div class="grid">${metric('Total trades',list.length)}${metric('Net result',pct(totalPnl(list)),'trade journal',totalPnl(list)>=0?'positive':'negative')}${metric('Win rate',winRate(list))}${metric('Active accounts',activeAccounts().length)}</div>${section('Trade history',`${list.length} records`)}${list.length?groupedTrades(list):empty('No trades yet','Add your first main trade. Sub-trades can be linked to it.')}`;}
+function planCard(p){const pair=p.pair||'No pair';const type=p.period==='weekly'?'WEEKLY PLAN':p.period==='daily'?'DAILY PLAN':'TRADING RULES';return recordCard({id:p.id,title:p.name||type,meta:`${type} · ${fmtDate(p.date)} · ${p.narrative||'No narrative'}`,pills:[{label:pair},{label:p.week||p.quarter||''}].filter(x=>x.label),body:[p.details,p.hideList?`Watchlist / hide list: ${p.hideList}`:'',p.goal?`Goal: ${p.goal}`:''].filter(Boolean).join('\n\n')});}
+function planPage(){const items=of('plan').filter(p=>p.period!=='rules').sort((a,b)=>(b.date||'').localeCompare(a.date||''));const rules=of('plan').find(p=>p.period==='rules'||p.id==='plan');const daily=items.filter(p=>p.period==='daily'),weekly=items.filter(p=>p.period==='weekly');return header('plan',`<button class="btn" data-new="plan-weekly">＋ Weekly plan</button><button class="btn primary" data-new="plan-daily">＋ Daily plan</button>`)+`<div class="panel soft"><div class="panel-head"><div><div class="panel-title">Trading rules</div><div class="panel-note">The permanent framework behind every trade.</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" data-edit="${esc(rules?.id||'core-rules-new')}">${rules?'Edit rules':'Create rules'}</button>${rules?`<button class="btn small danger" data-delete="${esc(rules.id)}">Delete</button>`:''}</div></div>${rules?.details?`<div class="record-body">${esc(rules.details)}</div>`:empty('No permanent rules saved','Keep your non-negotiable trading rules here.')}</div>${section('Weekly plans',`${weekly.length} plans`)}${weekly.length?weekly.map(planCard).join(''):empty('No weekly plans','Add your weekly narrative, watchlist and objectives.')}${section('Daily plans',`${daily.length} plans`)}${daily.length?daily.map(planCard).join(''):empty('No daily plans','Record your daily bias, levels, news and review.')}`;}
+function notesPage(){const list=of('note').filter(n=>!n.archived).sort((a,b)=>(b.date||'').localeCompare(a.date||''));const archived=of('note').filter(n=>n.archived);return header('notes',`<button class="btn primary" data-new="note">＋ New note</button>`)+`<div class="toolbar"><span class="tiny">NOTES DATABASE</span><span class="tiny">${list.length} active · ${archived.length} archived</span></div>${list.length?list.map(n=>recordCard({id:n.id,title:n.name||n.title||'Untitled note',meta:`${fmtDate(n.date)} · ${n.latestUseCase||n.type||'General note'}`,pills:[n.planId?{label:'Linked plan'}:null,n.tradeId?{label:'Linked trade'}:null,n.mpaPeriod?{label:`MPA ${n.mpaPeriod}`}:null,n.qpaPeriod?{label:`QPA ${n.qpaPeriod}`}:null,n.popularity?{label:`Popularity ${n.popularity}`}:null].filter(Boolean),body:n.text||n.content||'',extra:n.shot?`<div class="attachments"><img data-shot="${esc(n.shot)}" alt="Note attachment"></div>`:''})).join(''):empty('Your notes start here','Save observations, useful patterns and market context.')}${archived.length?`${section('Archived notes',`${archived.length} notes`)}${archived.map(n=>recordCard({id:n.id,title:n.name||'Archived note',meta:fmtDate(n.date),body:n.text||'',pills:[{label:'Archived'}]})).join('')}`:''}`;}
+function periodKey(t,quarter){if(!t.in)return '';const d=new Date(t.in);if(Number.isNaN(+d))return '';return quarter?`${d.getFullYear()}-Q${Math.floor(d.getMonth()/3)+1}`:String(t.in).slice(0,7);}
+function periodName(key,quarter){if(quarter)return key.replace('-Q',' · Q');const d=new Date(`${key}-01T00:00:00`);return Number.isNaN(+d)?key:d.toLocaleDateString('en-US',{month:'long',year:'numeric'});}
+function performancePage(quarter){const kind=quarter?'qpa':'mpa',groups={};trades().forEach(t=>{const k=periodKey(t,quarter);if(k)(groups[k]??=[]).push(t)});const rows=Object.entries(groups).sort((a,b)=>b[0].localeCompare(a[0]));const reports=of(kind);return header(kind,`<button class="btn primary" data-new="${kind}">＋ Add ${quarter?'quarterly':'monthly'} review</button>`)+`<div class="grid">${metric('Periods analysed',rows.length)}${metric('Total trades',trades().length)}${metric('Net result',pct(totalPnl(trades())),'all recorded trades',totalPnl(trades())>=0?'positive':'negative')}${metric('Overall win rate',winRate(trades()))}</div>${section(quarter?'Quarterly results':'Monthly results',`${rows.length} periods`)}${rows.length?`<div class="period-grid">${rows.map(([key,list])=>{const report=reports.find(r=>r.period===key);const result=totalPnl(list);const durations=list.map(minutesInTrade).filter(x=>x!==null);const averageDuration=durations.length?durations.reduce((s,x)=>s+x,0)/durations.length:0;const winners=list.filter(t=>t.res==='win'&&Number.isFinite(Number(t.rr)));const averageRr=winners.length?winners.reduce((s,t)=>s+num(t.rr),0)/winners.length:0;const byAccount=[...new Set(list.map(t=>t.acc).filter(Boolean))].map(id=>`${accountById(id)?.name||'Account'}: ${pct(totalPnl(list.filter(t=>t.acc===id)))}`).join(' · ');return `<article class="period-card"><div class="period-card-head"><span>${esc(periodName(key,quarter))}</span><strong class="${result>=0?'positive':'negative'}">${pct(result)}</strong></div><div class="period-card-stats"><span>${list.length} trades</span><span>${wins(list)} wins</span><span>${losses(list)} losses</span><span>${list.filter(t=>t.res==='be').length} BE</span><span>${winRate(list)} win rate</span></div><div class="period-card-stats"><span>Avg RR ${averageRr?averageRr.toFixed(2)+'R':'—'}</span><span>Avg duration ${averageDuration?`${Math.floor(averageDuration/60)}h ${Math.round(averageDuration%60)}m`:'—'}</span></div>${byAccount?`<p class="panel-note">${esc(byAccount)}</p>`:''}${report?.notes?`<p class="panel-note">${esc(report.notes.slice(0,150))}${report.notes.length>150?'…':''}</p>`:''}<button class="btn small" data-edit="${esc(report?.id||`${kind}-new-${key}`)}" data-period="${esc(key)}" data-kind="${kind}">${report?'Edit review':'Add review'}</button></article>`}).join('')}</div>`:empty('No performance data yet','Recorded trades automatically populate monthly and quarterly statistics.')}${reports.length?`${section('Saved written reviews',`${reports.length} reviews`)}${reports.map(r=>recordCard({id:r.id,title:periodName(r.period||'',quarter),meta:quarter?'Quarterly review':'Monthly review',body:r.notes||''})).join('')}`:''}`;}
+function accountCard(a){const ts=trades().filter(t=>t.acc===a.id),paid=of('payout').filter(p=>p.acc===a.id).reduce((s,p)=>s+num(p.amount),0);const current=num(a.currentEquity??a.equity??a.size),balance=num(a.balance!==undefined&&a.balance!==''?a.balance:current);return recordCard({id:a.id,title:a.name||'Untitled account',meta:`${a.status||a.stage||'Ongoing'} · ${a.riskMode||'Static'} risk`,value:`$${money(balance)}`,pills:[{label:`Starting $${money(a.startingEquity??a.size)}`},{label:`Current $${money(current)}`},{label:`Payouts $${money(paid)}`},{label:`${ts.length} trades`}],body:`Net trade result: ${pct(totalPnl(ts))} · Win rate: ${winRate(ts)}\nMax drawdown: ${num(a.maxDrawdown??a.dd).toFixed(2)}% · Profit target: ${num(a.profitTarget??a.goal).toFixed(2)}%`,extra:`<div class="record-actions"><button class="btn small" data-archive-account="${esc(a.id)}">${a.archived?'Restore':'Move to archive'}</button></div>`});}
+function accountsPage(archived){const list=accounts().filter(a=>!!a.archived===archived);return header(archived?'archive':'accounts',!archived?'<button class="btn primary" data-new="account">＋ New account</button>':'')+`<div class="grid">${metric(archived?'Archived accounts':'Active accounts',list.length)}${metric('Total payouts',`$${money(of('payout').reduce((s,p)=>s+num(p.amount),0))}`)}${metric('Trades linked to accounts',trades().filter(t=>t.acc).length)}${metric('Total accounts',accounts().length)}</div>${list.length?list.map(accountCard).join(''):empty(archived?'No archived accounts':'No accounts yet',archived?'Passed and failed accounts will be kept here.':'Add an account to connect trades and payouts.')}`;}
+function payoutsPage(){const list=of('payout').sort((a,b)=>(b.date||'').localeCompare(a.date||''));const sum=list.reduce((s,p)=>s+num(p.amount),0);return header('payouts','<button class="btn primary" data-new="payout">＋ Add payout</button>')+`<div class="grid">${metric('Total payouts',`$${money(sum)}`)}${metric('Payments',list.length)}${metric('Accounts with payouts',new Set(list.map(p=>p.acc).filter(Boolean)).size)}${metric('Latest payment',fmtDate(list[0]?.date))}</div>${list.length?list.map(p=>recordCard({id:p.id,title:p.name||'Payout',meta:`${fmtDate(p.date)} · ${accountById(p.acc)?.name||'No account linked'}`,value:`$${money(p.amount)}`,body:p.reference||'',extra:p.shot?`<div class="attachments"><img data-shot="${esc(p.shot)}" alt="Payout confirmation"></div>`:''})).join(''):empty('No payouts recorded','Link each withdrawal to its account and keep its confirmation here.')}`;}
 function dataPage(){
- const pairs=of('pair'),markets=['Forex','Crypto','Indices','Metals'];
- return pageHeader('Data & Watchlist','Reference data used by the journal. Keep instruments, direction and execution labels consistent.')+
- `<div class="toolbar"><b>WATCHLIST / PAIRS</b><button class="go" data-new="pair">＋ Add pair</button></div>`+
- (pairs.length?markets.map(m=>{const a=pairs.filter(x=>x.market===m&&x.watch!==false);return a.length?`<div class="c"><b>${m}</b><div class="chips">${a.map(x=>`<button data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div></div>`:''}).join(''):'<div class="c m">No pairs yet. Add the instruments you trade.</div>')+
- `<div class="g"><div class="c"><b>TECHNICAL DATA</b><p class="m">Direction · Entry TF · Trading Style · Execution</p><div class="chips">${['Long / Short','M1 · M5 · M15 · M30 · H1 · H4 · D1','Scalp · Intraday · Swing · Position','Clean · Good · Average · Poor · Mistake'].map(x=>`<span class="tag">${x}</span>`).join('')}</div></div><div class="c"><b>MARKET CATEGORIES</b><p class="m">Forex, Crypto, Indices and Metals.</p></div></div>`;
+ const markets=['Forex','Crypto','Indices','Metals'];
+ const dataRefs=[['direction','Direction'],['entryTf','Entry TF'],['tradingStyle','Trading Style'],['execution','Execution']];
+ const marketHtml=markets.map(m=>{
+  const list=pairs().filter(p=>p.market===m);
+  if(!list.length)return '';
+  const rows=list.map(p=>`<div class="data-pair"><span class="pill ${p.watch===false?'':'green'}">${esc(p.name)}${p.watch===false?' · hidden':' · watchlist'}</span><button class="btn small" data-edit="${esc(p.id)}">Edit</button><button class="btn small danger" data-delete="${esc(p.id)}">Delete</button></div>`).join('');
+  return `<div class="panel"><div class="data-group-head"><b>${esc(m)}</b><span class="tiny">${list.length} pairs</span></div><div class="data-pairs">${rows}</div></div>`;
+ }).join('');
+ const refsHtml=dataRefs.map(([key,label])=>{
+  const custom=of('reference').filter(r=>r.group===key);
+  const values=[...new Set([...custom.map(r=>r.name),...(refDefaults[key]||[])])];
+  const chips=values.map(value=>{
+   const ref=custom.find(r=>r.name===value);
+   return `<span class="pill">${esc(value)}</span>${ref?`<button class="btn small" data-edit="${esc(ref.id)}">Edit</button><button class="btn small danger" data-delete="${esc(ref.id)}">×</button>`:''}`;
+  }).join('');
+  return `<div class="data-group"><div class="data-group-head"><b>${esc(label)}</b><button class="btn small" data-new-ref="${esc(key)}">＋ Add</button></div><div class="chip-row">${chips}</div></div>`;
+ }).join('');
+ return header('data',`<button class="btn" data-new="reference">＋ Add reference</button><button class="btn primary" data-new="pair">＋ Add pair</button>`)
+  +section('All pairs',`${pairs().length} instruments`)
+  +(marketHtml||empty('No instruments added','Add the pairs you trade. Watchlist visibility can be changed per pair.'))
+  +section('Reference databases','Shared labels used in trade entries')
+  +`<div class="panel">${refsHtml}</div>`;
 }
-function traderCard(){
- const ts=of('trade'),w=ts.filter(t=>t.res==='win').length,l=ts.filter(t=>t.res==='loss').length,s=ts.reduce((n,t)=>n+pnl(t),0),rr=ts.filter(t=>t.res==='win');
- const mins=ts.filter(t=>t.out&&t.in).map(t=>(new Date(t.out)-new Date(t.in))/60000),avg=mins.length?mins.reduce((a,b)=>a+b,0)/mins.length:0;
- let cum=0,peak=0,dd=0;ts.slice().sort((a,b)=>a.in.localeCompare(b.in)).forEach(t=>{cum+=pnl(t);peak=Math.max(peak,cum);dd=Math.max(dd,peak-cum)});
- return pageHeader('Trader’s Card','Performance profile · select the period in the original Notion card; this view currently shows all recorded trades.')+
- `<div class="c hero"><span class="m">NET RESULT · ALL TIME</span><b class="${s<0?'dn':'up'}">${s>0?'+':''}${f(s)}%</b><div class="m">${ts.length} trades recorded</div></div>`+
- `<div class="g">${card('Winning ratio',w+l?f(w/(w+l)*100)+'%':'—')}${card('Total trades',ts.length)}${card('Average RR · winners',rr.length?f(rr.reduce((n,t)=>n+rOf(t),0)/rr.length):'—')}${card('Max drawdown',f(dd)+'%','dn')}${card('Average time in position',avg?`${Math.floor(avg/60)}h ${Math.round(avg%60)}m`:'—')}${card('Net profit',f(s)+'%',s<0?'dn':'up')}</div>`+
- `<div class="g">${card('Wins',w,'up')}${card('Losses',l,'dn')}${card('Break even',ts.filter(t=>t.res==='be').length)}${card('Missed / in progress',ts.filter(t=>['missed','inprogress'].includes(t.res)).length)}</div>`;
-}
-function render(){
- const nav=$('#nav');
- nav.innerHTML=PAGES.map(([group,items])=>`<div class="nav-group"><div class="nav-label">${group}</div>${items.map(([id,label,icon])=>`<button data-page="${id}" class="${page===id?'on':''}"><span class="nav-icon">${icon}</span><span>${label}</span></button>`).join('')}</div>`).join('');
- let h='';
- if(edit)h=form(edit);
- else if(page==='overview')h=overviewPage();
- else if(page==='journal')h=journalPage();
- else if(page==='plan')h=planPage();
- else if(page==='notes')h=notesPage();
- else if(page==='mpa')h=performancePage(false);
- else if(page==='qpa')h=performancePage(true);
- else if(page==='accounts')h=accountsPage(false);
- else if(page==='archive')h=accountsPage(true);
- else if(page==='payouts')h=payoutsPage();
- else if(page==='data')h=dataPage();
- else if(page==='card')h=traderCard();
- else if(page==='discipline')h=discipline();
- $('#view').innerHTML=h;
-}
-document.addEventListener('click',async e=>{
- const b=e.target.closest('[data-page],[data-new],[data-a],[data-id],[data-m],[data-toggle-archive]');
- if(!b||!col)return;const d=b.dataset;
- if(d.m)mon.setMonth(mon.getMonth()+ +d.m);
- else if(d.page){page=d.page;edit=null}
- else if(d.new)edit={kind:d.new};
- else if(d.toggleArchive){const a=docs.find(x=>x.id===d.toggleArchive);if(a){await col.doc(a.id).set({...a,archived:!a.archived});render();return}}
- else if(d.id)edit=docs.find(x=>x.id===d.id);
- else if(d.a==='cancel')edit=null;
- else if(d.a==='exp'){dl.save({filename:'edge-journal-backup.json',data:JSON.stringify(docs,null,1)}).catch(()=>{});return}
- else if(d.a==='del'){if(b.textContent!=='Точно удалить?'){b.textContent='Точно удалить?';return}try{await col.doc(edit.id).delete();edit=null}catch{$('#err').textContent='Не удалось удалить';return}}
- render();
+function profilePage(){const ts=trades(),p=totalPnl(ts),avg=ts.filter(t=>t.res==='win');const profile=of('traderCard')[0];const durations=ts.map(minutesInTrade).filter(x=>x!==null);const av=durations.length?durations.reduce((s,x)=>s+x,0)/durations.length:0;return header('card',`<button class="btn" data-open-lot>Position size</button><button class="btn primary" data-edit="${esc(profile?.id||'profile-new')}">Edit profile</button>`)+`<div class="panel"><div class="panel-head"><div><div class="eyebrow">TRADER PROFILE</div><div class="panel-title" style="font-size:19px;margin-top:5px">${esc(profile?.name||'Trader’s Card')}</div><div class="panel-note">${esc(profile?.markets||'Markets and trading approach not set')}</div></div><span class="pill">${esc(profile?.style||'Profile')}</span></div>${profile?.notes?`<div class="record-body">${esc(profile.notes)}</div>`:''}</div><div class="grid">${metric('Net profit',pct(p),'all recorded trades',p>=0?'positive':'negative')}${metric('Winning ratio',winRate(ts))}${metric('Total trades',ts.length)}${metric('Average RR · winners',avg.length?`${(avg.reduce((s,t)=>s+num(t.rr),0)/avg.length).toFixed(2)}R`:'—')}${metric('Wins',wins(ts),'', 'positive')}${metric('Losses',losses(ts),'','negative')}${metric('Break even',ts.filter(t=>t.res==='be').length)}${metric('Average duration',av?`${Math.floor(av/60)}h ${Math.round(av%60)}m`:'—')}</div>${section('Position size calculator','USD account assumption')}${lotCalculator()}${profile?`<div class="record-actions"><button class="btn small danger" data-delete="${esc(profile.id)}">Delete profile</button></div>`:''}`;}
+function lotCalculator(){return `<div class="panel"><div class="panel-head"><div><div class="panel-title">Lot size</div><div class="panel-note">Calculate volume from account equity, risk and stop distance.</div></div><span class="pill">USD account</span></div><div class="form-grid"><label class="field">Account equity, USD<input id="lot-equity" type="number" min="0" step="any" placeholder="e.g. 10000"></label><label class="field">Risk, %<input id="lot-risk" type="number" min="0.01" max="100" step="any" value="1"></label><label class="field">Instrument<select id="lot-symbol"><option value="EURUSD">EURUSD</option><option value="GBPUSD">GBPUSD</option><option value="XAUUSD">XAUUSD</option></select></label><label class="field"><span id="lot-stop-label">Stop distance, pips</span><input id="lot-stop" type="number" min="0" step="any" placeholder="e.g. 20"></label></div><div class="lot-result" id="lot-result" aria-live="polite"><span class="tiny">POSITION SIZE</span><strong class="lot-size" id="lot-size">—</strong><div id="lot-detail" class="lot-hint">Enter your equity and stop distance to calculate.</div></div><p class="tiny" style="margin:10px 0 0">EURUSD / GBPUSD: $10 per pip per standard lot. XAUUSD: 100 oz contract per standard lot, with the stop entered as a USD price move. Confirm your broker’s contract specifications before placing an order.</p></div>`;}
+function editorPage(item){const k=item.kind;let title='New record',content='';const isEdit=!!item.id;
+ if(k==='trade'){title=isEdit?'Edit trade':item.mainTrade?'New sub-trade':'New main trade';content=`<div class="form-grid">${field('in','Entry date and time','datetime-local',item.in||localDateTime(),'required')}${field('out','Exit date and time','datetime-local',item.out||'')}${field('sym','Pair / instrument','text',item.sym||'','list="pair-list" required')}${selectField('acc','Account',accountOptions(),item.acc||'')}${selectField('dir','Direction',directionOptions(),item.dir==='buy'?'Long':item.dir==='sell'?'Short':item.dir||'Long')}${selectField('res','Result',[['win','Win'],['loss','Loss'],['be','Break even'],['inprogress','In progress'],['missed','Missed']],item.res||'inprogress')}${field('risk','Risk, %','number',item.risk??1,'min="0" step="any"')}${field('rr','Result in R / RR','number',item.rr??'','step="any"')}${field('pct','Net result, % (optional override)','number',item.pct??'','step="any"')}${selectField('tf','Entry TF',refOptions('entryTf'),item.tf||'M15')}${selectField('style','Trading Style',refOptions('tradingStyle'),item.style||'')}${selectField('execution','Execution',refOptions('execution'),item.execution||'')}${field('setup','Setup','text',item.setup||'')}${selectField('ses','Session',[['','Not set'],['Asia','Asia'],['London','London'],['New York','New York']],item.ses||'')}${selectField('score','Entry quality',[['','Not set'],['A+','A+'],['A','A'],['B','B'],['C','C']],item.score||'')}${selectField('mainTrade','Parent trade',parentTradeOptions(item.id),item.mainTrade||'')}${selectField('planId','Linked plan',planOptions(),item.planId||'')}${selectField('noteId','Linked note',noteOptions(),item.noteId||'')}${field('mae','MAE, R','number',item.mae??'','step="any"')}${field('mfe','MFE, R','number',item.mfe??'','step="any"')}${selectField('emo','Emotion',[['','Not set'],['Calm','Calm'],['Hope','Hope'],['Fear','Fear'],['Anger','Anger'],['FOMO','FOMO']],item.emo||'')}${textArea('trig','Entry trigger',item.trig||'')}${textArea('why','Exit reason',item.why||'')}${textArea('note','Trade notes',item.note||'')}${checkbox('best','Mark as best trade',!!item.best)}<label class="field">Before-entry screenshot<input type="file" name="shot" accept="image/*"></label><label class="field">After-exit screenshot<input type="file" name="shot2" accept="image/*"></label></div><datalist id="pair-list">${pairNames().map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist>`;}
+ else if(k==='plan'){title=isEdit?'Edit trading plan':'New trading plan';const period=item.period||((item.id==='plan')?'rules':'daily');content=`<div class="form-grid">${selectField('period','Plan type',[['daily','Daily'],['weekly','Weekly'],['rules','Permanent rules']],period)}${field('name','Name','text',item.name||'')}${field('date','Date / week starting','date',item.date||today())}${selectField('narrative','Narrative',[['Bullish','Bullish'],['Bearish','Bearish'],['Neutral','Neutral'],['Day off','Day off']],item.narrative||'Neutral')}${selectField('pair','Primary pair',pairOptions(),item.pair||'')}${field('week','This week','text',item.week||'')}${field('quarter','This quarter','text',item.quarter||'')}${selectField('noteId','Related note',noteOptions(),item.noteId||'')}${selectField('parentPlan','Parent plan',[['','No parent plan'],...of('plan').filter(p=>p.id!==item.id&&p.period!=='rules').map(p=>[p.id,p.name||`${p.period||'Plan'} · ${p.date||''}`])],item.parentPlan||'')}${selectField('relatedTrade','Related trade',[['','No linked trade'],...trades().map(t=>[t.id,`${(t.sym||'Trade').toUpperCase()} · ${fmtDate(t.in)}`])],item.relatedTrade||'')}${field('mpaPeriod','MPA month (YYYY-MM)','text',item.mpaPeriod||'')}${field('qpaPeriod','QPA quarter (YYYY-QN)','text',item.qpaPeriod||'')}${field('weekday','Weekday','text',item.weekday||'')}${textArea('hideList','Hidelist / watchlist',item.hideList||'')}${textArea('details','Plan / narrative / objectives',item.details||item.plan||'')}${textArea('goal','Main objective',item.goal||'')}</div>`;}
+ else if(k==='note'){title=isEdit?'Edit note':'New note';content=`<div class="form-grid">${field('name','Name','text',item.name||'','required')}${field('date','Date','date',item.date||today())}${field('latestUseCase','Latest use case','text',item.latestUseCase||'')}${field('latestUsage','Latest usage','date',item.latestUsage||'')}${selectField('planId','Linked plan',planOptions(),item.planId||'')}${selectField('tradeId','Linked trade',[['','No linked trade'],...trades().map(t=>[t.id,`${(t.sym||'Trade').toUpperCase()} · ${fmtDate(t.in)}`])],item.tradeId||'')}${field('mpaPeriod','MPA month (YYYY-MM)','text',item.mpaPeriod||'')}${field('qpaPeriod','QPA quarter (YYYY-QN)','text',item.qpaPeriod||'')}${field('quarterDate','Quarter date','date',item.quarterDate||'')}${field('thisWeek','This week','text',item.thisWeek||'')}${field('viewDate','Last viewed','date',item.viewDate||'')}${field('popularity','Popularity','number',item.popularity??0,'min="0" step="1"')}${textArea('text','Note',item.text||item.content||'')}${checkbox('archived','Archive this note',!!item.archived)}</div><label class="field">Attachment<input type="file" name="shot" accept="image/*"></label>`;}
+ else if(k==='account'){title=isEdit?'Edit account':'New account';content=`<div class="form-grid">${field('name','Account name / firm','text',item.name||'','required')}${field('startingEquity','Starting equity, USD','number',item.startingEquity??item.size??'','min="0" step="any"')}${field('currentEquity','Current equity, USD','number',item.currentEquity??item.equity??item.size??'','min="0" step="any"')}${field('balance','Balance, USD','number',item.balance??item.currentEquity??item.equity??item.size??'','step="any"')}${field('maxDrawdown','Max drawdown, %','number',item.maxDrawdown??item.dd??'','min="0" step="any"')}${field('profitTarget','Profit target, %','number',item.profitTarget??item.goal??'','min="0" step="any"')}${selectField('riskMode','Risk calculation',[['Static','Static'],['Dynamic','Dynamic']],item.riskMode||'Static')}${selectField('status','Status',[['Not started','Not started'],['Demo','Demo'],['Ongoing','Ongoing'],['Live','Live'],['Waiting Payment','Waiting Payment'],['Passed','Passed'],['Failed','Failed']],item.status||item.stage||'Ongoing')}</div>`;}
+ else if(k==='payout'){title=isEdit?'Edit payout':'New payout';content=`<div class="form-grid">${field('name','Payout name','text',item.name||'Payout','required')}${selectField('acc','Account',accountOptions(),item.acc||'')}${field('amount','Amount, USD','number',item.amount??'','min="0" step="any" required')}${field('date','Payment date','date',item.date||today())}${field('reference','Payment reference','text',item.reference||'') }</div><label class="field">Confirmation file<input type="file" name="shot" accept="image/*"></label>`;}
+ else if(k==='pair'){title=isEdit?'Edit pair':'Add pair';content=`<div class="form-grid">${field('name','Pair / instrument','text',item.name||'','required')}${selectField('market','Market',[['Forex','Forex'],['Crypto','Crypto'],['Indices','Indices'],['Metals','Metals']],item.market||'Forex')}${checkbox('watch','Show in Watchlist',item.watch!==false)}${textArea('note','Notes',item.note||'')}</div>`;}
+ else if(k==='reference'){title=isEdit?'Edit reference':'Add reference';content=`<div class="form-grid">${selectField('group','Database',[['direction','Direction'],['entryTf','Entry TF'],['tradingStyle','Trading Style'],['execution','Execution'],['setup','Setup']],item.group||'direction')}${field('name','Value','text',item.name||'','required')}</div>`;}
+ else if(k==='mpa'||k==='qpa'){title=isEdit?'Edit performance review':k==='mpa'?'New monthly review':'New quarterly review';const current=item.period||'';content=`<div class="form-grid">${field('period',k==='mpa'?'Month (YYYY-MM)':'Quarter (YYYY-QN)','text',current,'placeholder="2026-04" required')}${selectField('planId','Related plan',planOptions(),item.planId||'')}${textArea('notes','Analysis / observations / action points',item.notes||'')}</div>`;}
+ else if(k==='traderCard'){title=isEdit?'Edit Trader’s Card':'Set up Trader’s Card';content=`<div class="form-grid">${field('name','Trader name','text',item.name||'')}${field('markets','Markets','text',item.markets||'')}${field('style','Trading style','text',item.style||'')}${field('riskProfile','Risk profile','text',item.riskProfile||'')}${textArea('notes','Profile notes / goals',item.notes||'')}</div>`;}
+ else{title='Unsupported record';}
+ return `${header(page)}<form class="editor panel" data-editor data-kind="${esc(k)}" data-record-id="${esc(item.id||'')}"><div class="editor-title"><h2>${esc(title)}</h2><span class="tiny">${isEdit?'EDIT RECORD':'NEW RECORD'}</span></div>${content}<div class="form-actions"><div>${isEdit?`<button type="button" class="btn danger" data-delete="${esc(item.id)}">Delete record</button>`:''}</div><div class="form-actions-right"><button type="button" class="btn" data-cancel>Edit later</button><button type="submit" class="btn primary">Save record</button></div></div><div class="error-text" id="form-error"></div></form>`;}
+function render(){nav();const root=$('#app-view');let html='';if(edit)html=editorPage(edit);else switch(page){case'journal':html=journalPage();break;case'plan':html=planPage();break;case'notes':html=notesPage();break;case'mpa':html=performancePage(false);break;case'qpa':html=performancePage(true);break;case'accounts':html=accountsPage(false);break;case'archive':html=accountsPage(true);break;case'payouts':html=payoutsPage();break;case'data':html=dataPage();break;case'card':html=profilePage();break;default:html=journalPage();}root.innerHTML=html;renderDialog();loadShots();if(!edit&&page==='card')bindLot();}
+function renderDialog(){const root=$('#dialog-root');if(!pendingDelete){root.innerHTML='';return;}const target=docs.find(d=>d.id===pendingDelete);const label=target?.name||target?.sym||target?.kind||'record';root.innerHTML=`<div class="dialog-backdrop" role="presentation"><section class="dialog" role="dialog" aria-modal="true"><h3>Delete this record?</h3><p><strong>${esc(label)}</strong> will be permanently removed from your journal. Related records will be detached, not deleted.</p><div class="dialog-actions"><button class="btn" data-cancel-delete>Cancel</button><button class="btn danger" data-confirm-delete="${esc(pendingDelete)}">Delete permanently</button></div></section></div>`;}
+function bindLot(){const equity=$('#lot-equity'),risk=$('#lot-risk'),symbol=$('#lot-symbol'),stop=$('#lot-stop');if(!equity||equity.dataset.bound)return;equity.dataset.bound='1';const first=activeAccounts()[0];if(first)equity.value=first.currentEquity??first.equity??first.balance??first.size??'';[equity,risk,symbol,stop].forEach(el=>el.addEventListener('input',updateLot));symbol.addEventListener('change',()=>{$('#lot-stop-label').textContent=symbol.value==='XAUUSD'?'Stop distance, USD price move':'Stop distance, pips';updateLot()});updateLot();}
+function updateLot(){const eq=num($('#lot-equity')?.value),r=num($('#lot-risk')?.value),stop=num($('#lot-stop')?.value),symbol=$('#lot-symbol')?.value||'EURUSD';const size=$('#lot-size'),detail=$('#lot-detail');if(!size||!detail)return;const riskCash=eq*r/100;let riskPerLot=0,unit='';if(symbol==='XAUUSD'){riskPerLot=stop*100;unit='USD price move';}else{riskPerLot=stop*10;unit='pips';}if(!(eq>0&&r>0&&stop>0)){size.textContent='—';detail.textContent='Enter your equity and stop distance to calculate.';return;}const raw=riskCash/riskPerLot,rounded=Math.floor((raw+1e-10)*100)/100;size.textContent=rounded>=0.01?`${rounded.toFixed(2)} lots`:'Below 0.01 lot';detail.textContent=`Risk budget $${money(riskCash)} · estimated stop loss $${money(rounded*riskPerLot)} · stop ${stop} ${unit}${r>1?' · Risk above 1%':''}`;$('#lot-result').classList.toggle('negative',r>1);}
+async function deleteRecord(id){const target=docs.find(d=>d.id===id);if(!target)return;try{if(target.kind==='trade'){for(const child of trades().filter(t=>t.mainTrade===id))await col.doc(child.id).set({...child,mainTrade:''});}if(target.kind==='account'){for(const related of [...trades().filter(t=>t.acc===id),...of('payout').filter(p=>p.acc===id)])await col.doc(related.id).set({...related,acc:''});}if(target.kind==='plan'){for(const related of [...trades().filter(t=>t.planId===id),...of('note').filter(n=>n.planId===id)])await col.doc(related.id).set({...related,planId:''});}if(target.kind==='note'){for(const related of trades().filter(t=>t.noteId===id))await col.doc(related.id).set({...related,noteId:''});}const paths=[target.shot,target.shot2].filter(Boolean);if(paths.length){try{await assets.remove(paths);}catch(storageError){console.warn('Attachment cleanup failed',storageError);}}await col.doc(id).delete();edit=null;pendingDelete=null;await load();render();}catch(e){pendingDelete=null;render();showError('Could not delete the record. Check your connection and try again.');}}
+function showError(message){const el=$('#form-error');if(el)el.textContent=message;else $('#app-view').insertAdjacentHTML('afterbegin',`<div class="error-text">${esc(message)}</div>`);}
+async function saveEditor(form){const kind=form.dataset.kind;const id=form.dataset.recordId||`${kind}-${uuid()}`;const old=docs.find(d=>d.id===id)||edit||{};const data=Object.fromEntries(new FormData(form).entries());for(const el of form.querySelectorAll('input[type="checkbox"][name]'))data[el.name]=el.checked;data.kind=kind;
+ const numericFields={trade:['risk','rr','pct','mae','mfe'],account:['startingEquity','currentEquity','balance','maxDrawdown','profitTarget'],payout:['amount']};(numericFields[kind]||[]).forEach(k=>{if(data[k]!==undefined&&data[k]!=='')data[k]=num(data[k]);else if(data[k]==='')data[k]='';});
+ if(kind==='trade'){if(data.pct==='')data.pct='';if(!data.in)throw new Error('Entry date and time is required.');if(num(data.risk)<0)throw new Error('Risk cannot be negative.');if(data.out&&new Date(data.out)<new Date(data.in))throw new Error('Exit time cannot be earlier than entry time.');}
+ if(kind==='mpa'&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(data.period||''))throw new Error('Use YYYY-MM for the month, for example 2026-04.');
+ if(kind==='qpa'&&!/^\d{4}-Q[1-4]$/.test(data.period||''))throw new Error('Use YYYY-QN for the quarter, for example 2026-Q1.');
+ if(kind==='payout'&&num(data.amount)<=0)throw new Error('Payout amount must be greater than zero.');
+ if(kind==='account'&&[data.startingEquity,data.currentEquity,data.balance].some(v=>v!==''&&num(v)<0))throw new Error('Account equity and balance cannot be negative.');
+  const fileFields=['shot','shot2'];for(const key of fileFields){const file=form.querySelector(`input[name="${key}"]`)?.files?.[0];data[key]=old[key]||'';if(file){const uploaded=await assets.upload(file);data[key]=uploaded.id;}}
+ if(kind==='account'){if(data.currentEquity==='')data.currentEquity=data.startingEquity||0;if(data.balance==='')data.balance=data.currentEquity||0;data.startingEquity=num(data.startingEquity);data.currentEquity=num(data.currentEquity);data.balance=num(data.balance);data.size=data.startingEquity;data.equity=data.currentEquity;data.dd=num(data.maxDrawdown);data.goal=num(data.profitTarget);data.stage=data.status;}
+ if(kind==='pair'&&!('watch'in data))data.watch=false;
+ if(kind==='note'&&!('archived'in data))data.archived=false;
+ if(kind==='trade'&&!('best'in data))data.best=false;
+ if(kind==='plan'&&data.period==='rules'){data.name=data.name||'Trading Rules';data.date='';}
+ await col.doc(id).set(data);edit=null;await load();render();}
+function loadShots(){document.querySelectorAll('img[data-shot]:not([data-loaded])').forEach(async img=>{img.dataset.loaded='1';try{const {data,error}=await sb.storage.from('shots').createSignedUrl(img.dataset.shot,3600);if(!error&&data?.signedUrl)img.src=data.signedUrl;else img.alt='Attachment unavailable';}catch{img.alt='Attachment unavailable';}});}
+async function login(){col=null;$('#sidebar').innerHTML='';const say=t=>$('#app-view').innerHTML=`<div class="empty">${esc(t)}</div>`;if(!tg?.initData){say('Open EDGE Journal from your Telegram bot to sign in.');return false;}const {data,error}=await sb.functions.invoke('tg-login',{body:{initData:tg.initData}});if(error){let m='Login failed. Close the mini app and open it again.';try{m=(await error.context.json()).error||m}catch{}say(m);return false;}const verified=await sb.auth.verifyOtp({token_hash:data.token_hash,type:'email'});if(verified.error)throw verified.error;return true;}
+async function load(){const all={};for(let start=0;;start+=1000){const {data,error}=await sb.from('docs').select('id,data').order('id').range(start,start+999);if(error)throw error;(data||[]).forEach(row=>all[row.id]={...row.data,id:row.id});if(!data||data.length<1000)break;}docs=Object.values(all);}
+let col,assets,tg,sb;
+async function start(){if(loadBusy)return;loadBusy=true;try{sb=window.supabase.createClient('https://eybkkcohelsyjlpywppp.supabase.co','sb_publishable_XcBBTP3jzKZuuzpj3Rmqyw_bCm62u-r');tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();let {data}=await sb.auth.getSession();if(!data.session){if(!await login())return;({data}=await sb.auth.getSession());}const uid=data.session.user.id;await load();col={doc:id=>({set:async value=>{const payload={...value};delete payload.id;const {error}=await sb.from('docs').upsert({id,data:payload},{onConflict:'user_id,id'});if(error)throw error;const index=docs.findIndex(d=>d.id===id);const next={...payload,id};if(index>=0)docs[index]=next;else docs.push(next);},delete:async()=>{const {error}=await sb.from('docs').delete().eq('id',id);if(error)throw error;docs=docs.filter(d=>d.id!==id);}})};assets={upload:async file=>{const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'');const path=`${uid}/${Date.now()}-${uuid()}.${ext}`;const {error}=await sb.storage.from('shots').upload(path,file);if(error)throw error;return{id:path};},remove:async paths=>{const {error}=await sb.storage.from('shots').remove(paths);if(error)throw error;}};$('#sync-label').textContent='Synced';render();try{syncChannel=sb.channel(`edge-journal-${uid}`).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:`user_id=eq.${uid}`},payload=>{const row=payload.new||payload.old;if(payload.eventType==='DELETE'){docs=docs.filter(d=>d.id!==row.id);}else if(row?.id){const next={...row.data,id:row.id};const i=docs.findIndex(d=>d.id===row.id);if(i<0)docs.push(next);else docs[i]=next;}if(!edit)render();}).subscribe();}catch{} }catch(e){$('#sync-label').textContent='Offline';$('#app-view').innerHTML='<div class="empty"><strong>Could not load EDGE Journal</strong>Close and reopen the Telegram mini app. Your saved records have not been intentionally changed.</div>';}finally{loadBusy=false;}}
+document.addEventListener('click',async event=>{const el=event.target.closest('[data-page],[data-new],[data-edit],[data-delete],[data-cancel],[data-confirm-delete],[data-cancel-delete],[data-archive-account],[data-new-ref],[data-open-lot]');if(!el)return;const d=el.dataset;
+ if(d.page){page=d.page;edit=null;searchTerm='';render();return;}
+ if(d.new){edit={kind:d.new==='trade-main'?'trade':d.new==='plan-daily'||d.new==='plan-weekly'?'plan':d.new};if(d.new==='trade-main')edit.mainTrade='';if(d.new==='plan-daily')edit.period='daily';if(d.new==='plan-weekly')edit.period='weekly';if(d.new==='mpa'||d.new==='qpa')edit.period=d.period||'';render();return;}
+ if(d.newRef){edit={kind:'reference',group:d.newRef};render();return;}
+ if(d.openLot){page='card';edit=null;render();$('#lot-equity')?.focus();return;}
+ if(d.edit){if(d.edit==='core-rules-new')edit={kind:'plan',period:'rules'};else if(d.edit==='profile-new')edit={kind:'traderCard'};else if(d.edit.startsWith('mpa-new-'))edit={kind:'mpa',period:d.period||d.edit.replace('mpa-new-','')};else if(d.edit.startsWith('qpa-new-'))edit={kind:'qpa',period:d.period||d.edit.replace('qpa-new-','')};else edit=docs.find(x=>x.id===d.edit)||null;if(edit)render();return;}
+ if(d.delete){pendingDelete=d.delete;renderDialog();return;}
+ if(d.confirmDelete){await deleteRecord(d.confirmDelete);return;}
+ if(d.cancelDelete){pendingDelete=null;renderDialog();return;}
+ if(d.cancel){edit=null;render();return;}
+ if(d.archiveAccount){const a=accountById(d.archiveAccount);if(a){await col.doc(a.id).set({...a,archived:!a.archived});render();}return;}
 });
-document.addEventListener('change',e=>{if(e.target.id==='flt'){acc=e.target.value;render()}});
-document.addEventListener('change',e=>{if(e.target.matches('.pre')){const last=Math.max(0,...of('trade').filter(t=>t.res==='loss'&&t.out).map(t=>+new Date(t.out))),left=Math.ceil((last+36e5-Date.now())/6e4),ok=[...document.querySelectorAll('.pre')].every(x=>x.checked),v=$('#verdict');v.textContent=left>0?`Пауза после минуса: ещё ${left} мин`:ok?'Можно входить':'Пока не входи';v.className=ok&&left<=0?'up':'dn'}});
-document.addEventListener('submit',async e=>{e.preventDefault();const fm=e.target,plan='plan' in fm.dataset,btn=fm.querySelector('.go');if(btn.disabled)return;btn.disabled=true;
-try{const o=Object.fromEntries(new FormData(fm));for(const el of fm.querySelectorAll('input[type=checkbox][name]'))o[el.name]=el.checked;let id;
-if(plan){Object.assign(o,{...of('plan')[0],...o});o.kind='plan';id='plan'}else{id=edit.id||edit.kind+Date.now();o.kind=edit.kind;if(o.kind==='trade'){o.v=V.filter((v,i)=>o['v'+i]);V.forEach((v,i)=>delete o['v'+i]);o.shot=edit.shot||'';const file=o.shot!==undefined&&fm.elements.shot?.files[0];if(file)o.shot=(await assets.upload(file)).id;o.shot2=edit.shot2||'';const after=fm.elements.shot2?.files[0];if(after)o.shot2=(await assets.upload(after)).id;o.risk=+o.risk;o.rr=+o.rr}else if(o.kind==='account'){o.size=+o.size||0;o.equity=+o.equity||o.size;o.dd=+o.dd||0;o.goal=+o.goal||0}else if(o.kind==='payout'){o.amount=+o.amount||0;o.shot=edit.shot||'';const pic=fm.elements.shot?.files[0];if(pic)o.shot=(await assets.upload(pic)).id}else if(o.kind!=='account'&&o.kind!=='payout'){o.shot=edit.shot||'';const pic=fm.elements.shot?.files[0];if(pic)o.shot=(await assets.upload(pic)).id}}
-delete o.id;await col.doc(id).set(o);if(plan)$('#err').textContent='Сохранено';else{edit=null;render()}}catch{$('#err').textContent='Не удалось сохранить, попробуй ещё раз'}btn.disabled=false});
-const sb=supabase.createClient('https://eybkkcohelsyjlpywppp.supabase.co','sb_publishable_XcBBTP3jzKZuuzpj3Rmqyw_bCm62u-r');
-const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
-let store={},uid,busy=false;
-const ok=r=>{if(r.error)throw r.error;return r.data};
-const show=()=>{docs=Object.entries(store).map(([id,d])=>({...d,id}))};
-async function login(){col=null;$('#nav').innerHTML='';const say=t=>$('#view').innerHTML=`<p class="c">${esc(t)}</p>`;
-if(!tg?.initData){say('Открой журнал через своего бота в Telegram.');return false}
-const{data,error}=await sb.functions.invoke('tg-login',{body:{initData:tg.initData}});
-if(error){let m='Не получилось войти. Закрой и открой журнал ещё раз.';try{m=(await error.context.json()).error||m}catch{}say(m);return false}
-ok(await sb.auth.verifyOtp({token_hash:data.token_hash,type:'email'}));return true}
-async function load(){const all={};for(let a=0;;a+=1000){const rows=ok(await sb.from('docs').select('id,data').order('id').range(a,a+999));rows.forEach(r=>all[r.id]=r.data);if(rows.length<1000)break}store=all;show()}
-async function start(){if(busy)return;busy=true;try{let{data}=await sb.auth.getSession();if(!data.session){if(!await login())return;({data}=await sb.auth.getSession())}uid=data.session.user.id;await load();
-col={doc:id=>({set:async o=>{ok(await sb.from('docs').upsert({id,data:o},{onConflict:'user_id,id'}));store[id]=o;show()},delete:async()=>{ok(await sb.from('docs').delete().eq('id',id));delete store[id];show()}})};
-assets={upload:async file=>{const path=uid+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+(file.name.split('.').pop()||'png');ok(await sb.storage.from('shots').upload(path,file));return{id:path}}};
-dl=tg?.initData?null:{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click()}};
-render()}catch(e){$('#view').innerHTML='<p class="dn">Не удалось загрузить данные. Закрой и открой журнал ещё раз.</p>'}finally{busy=false}}
-new MutationObserver(()=>document.querySelectorAll('img[data-shot]:not([data-done])').forEach(async i=>{i.dataset.done=1;const{data}=await sb.storage.from('shots').createSignedUrl(i.dataset.shot,3600);if(data)i.src=data.signedUrl})).observe($('#view'),{childList:true,subtree:true});
-document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&col&&!edit&&document.activeElement.tagName!=='TEXTAREA'){try{await load();render()}catch{}}});
-document.addEventListener('input',e=>{if(!e.target.matches('.calc'))return;const v=i=>+$('#'+i).value,size=v('cs'),risk=v('cr'),stop=v('ct'),o=$('#lot');if(!(size>0&&risk>0&&stop>0)){o.textContent='Впиши счёт и стоп';o.className='';return}const money=size*risk/100,lot=Math.floor(money/(stop*v('ci'))*100+1e-9)/100;o.className=risk>1?'dn':'up';o.textContent=(risk>1?'Риск больше 1%! ':'')+(lot?`Лот: ${lot.toFixed(2)} (риск ${f(money)} $)`:'Даже 0.01 лота больше твоего риска')});
+document.addEventListener('change',event=>{if(event.target.id==='account-filter'){accountFilter=event.target.value;render();}});
+document.addEventListener('input',event=>{if(event.target.id==='trade-search'){const start=event.target.selectionStart;searchTerm=event.target.value;const view=$('#app-view');const next=journalPage();view.innerHTML=next;const input=$('#trade-search');if(input){input.focus();input.setSelectionRange(start,start);loadShots();}}});
+document.addEventListener('submit',async event=>{const form=event.target.closest('form[data-editor]');if(!form)return;event.preventDefault();const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Saving…';try{await saveEditor(form);}catch(error){const el=$('#form-error');if(el)el.textContent=error.message||'Save failed. Check your connection and try again.';button.disabled=false;button.textContent='Save record';}});
+document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&col&&!edit){try{await load();render();}catch{ $('#sync-label').textContent='Sync issue';}}});
 start();
-</script></body></html>
+</script>
+</body>
+</html>
