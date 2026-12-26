@@ -335,6 +335,99 @@ body.has-overlay{overflow:hidden}
 @keyframes edgeSheet{from{opacity:.7;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+
+/* MOBILE REPAIR · final overrides must stay after the desktop visual layer */
+@media (max-width: 720px) {
+  html, body { width:100%; min-width:0; overflow-x:hidden; }
+  body { min-height:100svh; }
+  .app-shell { width:100%; min-width:0; overflow-x:clip; }
+  .sidebar {
+    position:fixed; inset:auto 0 0 0; width:auto; height:auto; min-height:62px;
+    max-height:calc(76px + env(safe-area-inset-bottom, 0px));
+    padding:6px 9px calc(6px + env(safe-area-inset-bottom, 0px));
+    display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:8px;
+    overflow-x:auto; overflow-y:hidden; white-space:nowrap; overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    background:#171c19f7; border:0; border-top:1px solid #303a34; box-shadow:0 -8px 28px #00000024;
+    z-index:40;
+  }
+  .sidebar::-webkit-scrollbar { display:none; }
+  .brand, .nav-label, .sidebar-foot { display:none !important; }
+  .nav-group {
+    display:flex; flex:0 0 auto; flex-direction:row; align-items:center; gap:3px; margin:0;
+  }
+  .nav-link {
+    flex:0 0 auto; width:70px; min-width:70px; min-height:54px; height:54px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; padding:5px 4px; border-radius:9px;
+    font-size:9px; line-height:1.15; text-align:center; white-space:normal;
+  }
+  .nav-icon { width:auto; font-size:16px; line-height:1; }
+  .main {
+    display:block; width:100%; max-width:none; min-width:0; margin:0 !important;
+    padding:16px 13px calc(105px + env(safe-area-inset-bottom, 0px));
+  }
+  .main-inner, #app-view { width:100%; max-width:none; min-width:0; }
+  .topline { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:7px; margin-bottom:18px; font-size:8px; letter-spacing:.12em; }
+  .sync-state { white-space:nowrap; font-size:9px; }
+  .page-head { align-items:flex-start; flex-direction:column; gap:11px; }
+  .page-actions { display:flex; width:100%; flex-wrap:wrap; gap:7px; }
+  .page-actions .btn { flex:1 1 135px; min-width:0; }
+  .grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  .grid.two { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .metric { min-width:0; padding:12px; }
+  .metric-value { font-size:clamp(18px, 5.2vw, 23px); }
+  .panel, .record, .metric, .chart-panel, .period-card { min-width:0; }
+  .toolbar { align-items:stretch; }
+  .toolbar-left { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); width:100%; gap:8px; align-items:end; }
+  .toolbar-left .field { min-width:0 !important; max-width:none !important; }
+  .table-controls { display:flex; width:100%; flex-wrap:wrap; gap:6px; }
+  .table-wrap { width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .trade-table { min-width:850px; }
+  .record-top { gap:8px; }
+  .record-value { font-size:14px; }
+  .record.subrecord { margin-left:12px; }
+  .form-grid, .editor-content .form-grid { grid-template-columns:minmax(0, 1fr); gap:0; }
+  .form-grid .full, .editor-content .form-grid .full { grid-column:auto; }
+  .editor-backdrop { align-items:flex-end; justify-content:center; padding:0; }
+  .editor-drawer {
+    width:100%; height:calc(100dvh - env(safe-area-inset-top, 0px)); max-height:100dvh;
+    border:1px solid #3b473e; border-bottom:0; border-radius:18px 18px 0 0;
+  }
+  .editor-topbar { padding:calc(17px + env(safe-area-inset-top, 0px)) 17px 14px; }
+  .editor-content { padding:15px 16px 22px; }
+  .field input, .field select, .field textarea,
+  .editor-content .field input, .editor-content .field select, .editor-content .field textarea {
+    min-height:46px; font-size:16px;
+  }
+  .editor-footer { padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); gap:8px; }
+  .editor-footer-actions { display:flex; width:100%; justify-content:stretch; gap:7px; }
+  .editor-footer .btn, .editor-footer .btn.primary { flex:1 1 0; min-width:0; width:auto; padding:9px 7px; font-size:11px; }
+  .editor-footer-note { display:none; }
+  .dialog-backdrop { padding:12px; align-items:center; }
+  .dialog { width:100%; max-width:420px; max-height:calc(100dvh - 24px); overflow:auto; padding:19px; }
+  .dialog-actions { flex-wrap:wrap; }
+  .dialog-actions .btn { flex:1 1 110px; }
+  button, .nav-link { touch-action:manipulation; }
+}
+@media (max-width: 390px) {
+  .main { padding-left:11px; padding-right:11px; }
+  .toolbar-left { grid-template-columns:minmax(0, 1fr); }
+  .metric { padding:10px; }
+  .metric-label { font-size:9px; }
+  .metric-value { font-size:19px; }
+  .nav-link { width:66px; min-width:66px; font-size:8.5px; }
+  .editor-topbar h2 { font-size:19px; }
+  .editor-footer .btn, .editor-footer .btn.primary { padding:9px 5px; font-size:10px; }
+}
+@media (max-width: 340px) {
+  .main { padding-left:9px; padding-right:9px; }
+  .grid { gap:6px; }
+  .nav-link { width:62px; min-width:62px; }
+  .editor-footer-actions { gap:5px; }
+}
+
 </style>
 </head>
 <body>
